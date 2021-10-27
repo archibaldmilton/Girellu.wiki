@@ -1,4 +1,3 @@
-# Screenshot Guide
 | Set up Assetto Corsa to make screenshots. |
 |:---:|
 | ![porsche](https://user-images.githubusercontent.com/90503800/138022446-23e431ab-c7c2-4dc3-94c3-bd96998246a7.png) |
