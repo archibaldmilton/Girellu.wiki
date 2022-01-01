@@ -3,14 +3,14 @@
 
 [Cars](#Cars)
 
-- [Car Authors](#car-authors)
+* [Car Authors](#car-authors)
 
 [Track Authors](#track-authors)
 
 [Post-Processing Filters](#post-processing-filters)
 <br>
 
-You're more than welcome to read up on why you may find yourself or your group on this list [here](/Resources/list-of-assetto-mods/README.md)
+You're more than welcome to read up on why you may find yourself or your group on this list [here](https://github.com/archibaldmilton/Girellu/wiki/List-of-Assetto-Mods)
 
 ## Paid Mods
 These are paid mods made by either individuals or groups of people that you should avoid giving your money to, as they aren't of the best quality possible, especially not for the amount(s) they charge. Not all mods on here are pay once and go, creators with Patreons will be listed here as well.
@@ -40,10 +40,12 @@ These are paid mods made by either individuals or groups of people that you shou
 **[#](#cars--#) [A](#cars---a) [B](#cars---b) [C](#cars---c) [D](#cars---d) [E](#cars---e) [F](#cars---f) [G](#cars---g) [H](#cars---h) [I](#cars---i) [J](#cars---j) [K](#cars---k) [L](#cars---l) [M](#cars---m) [N](#cars---n) [O](#cars---o) [P](#cars---p) [Q](#cars---q) [R](#cars---r) [S](#cars---s) [T](#cars---t) [U](#cars---u) [V](#cars---v) [W](#cars---w) [X](#cars---x) [Y](#cars---y) [Z](#cars---z)**
 
 ### Cars - \#
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	76 Garage
 
 ### Cars - A
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	AC Car Pack
 	AC Cars Reworked
@@ -72,6 +74,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	AVR
 	
 ### Cars - B
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Baker Workshop
 	beans86
@@ -82,12 +85,14 @@ These are paid mods made by either individuals or groups of people that you shou
 	Bushido Style
 	
 ### Cars - C
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	CFD
 	Chivas Autoart
 	Clutch Gang
 
 ### Cars - D
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	D1NZ
 	Dank Drifts
@@ -115,6 +120,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	DWYB
 
 ### Cars - E
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Easy 
 	EDC
@@ -126,6 +132,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	Evl Rabbit
 
 ### Cars - F
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	FD Replicas
 	FDAC
@@ -134,6 +141,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	Fumi CP
 
 ### Cars - G
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Gaya
 	Geroda74
@@ -146,12 +154,14 @@ These are paid mods made by either individuals or groups of people that you shou
 	GTSupreme
 	
 ### Cars - H
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Hert and Hoss
 	Hothead
 	hush.
 	
 ### Cars - I
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	IFX
 	ifsonata
@@ -161,6 +171,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	IXA
 	
 ### Cars - J
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Japan Side Drift
 	Jaskier (js_ , jx_)
@@ -169,11 +180,13 @@ These are paid mods made by either individuals or groups of people that you shou
 	Judd
 
 ### Cars - K
-	
+<sub><sup>[Back To Index](#cars)</sub></sup>
+
 	Kamikaze Works 
 	KlutchKickz & Chill
 
 ### Cars - L
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	L2DF
 	Le Crymserv
@@ -186,6 +199,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	LTK (Lu Thua Kien)
 	
 ### Cars - M
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	MadZ
 	Midnight Wanderers
@@ -196,23 +210,28 @@ These are paid mods made by either individuals or groups of people that you shou
 	MrDK Discord
 
 ### Cars - N
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	NoStyle
 	NNNK (Nico Nico Nightkids)
 	NCR
 	
 ### Cars - O 
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 
 ### Cars - P
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Project New Normal
 
 ### Cars - Q 
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	QDC
 
 ### Cars - R
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	RallyWorld
 	RaceManiacs
@@ -230,6 +249,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	RTCG (Rudolf The Car Guy)
 	
 ### Cars - S
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Sagr
 	SDC
@@ -249,6 +269,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	SQDC
 
 ### Cars - T
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	T2Z x Jdrift
 	T2DC OG
@@ -268,10 +289,12 @@ These are paid mods made by either individuals or groups of people that you shou
 	Tsujigiri
 
 ### Cars - U
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Ultimate Drift Pack
 
 ### Cars - V
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Verdes Garage
 	VDC (Virtual Drift Championship)
@@ -279,23 +302,26 @@ These are paid mods made by either individuals or groups of people that you shou
 	Vrstnr Modding
 
 ### Cars - W
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	WMC
 
 ### Cars - X
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 
 ### Cars - Y
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	Yoiki Garage
 	
 ### Cars - Z
+<sub><sup>[Back To Index](#cars)</sub></sup>
 
 	ZF Garage
 	Zinski
 	Zip-Tie Gang
 	ZS
-	
 
 #### Car Authors
 
