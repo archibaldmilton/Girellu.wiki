@@ -1,6 +1,6 @@
 ![](https://user-images.githubusercontent.com/90503800/141666780-5d8b549d-25ec-4193-a985-856c1b724bbe.png)
 ### Guides
-* [Screenshot Setup](https://github.com/archibaldmilton/Girellu/wiki/Screenshot-Guide)
+* [Screenshot Setup](https://github.com/archibaldmilton/Girellu/wiki/Screenshot-Setup-Guide)
 
 ### List of Assetto Mods
 * [Good Mods](https://github.com/archibaldmilton/Girellu/wiki/Good-Mods)
