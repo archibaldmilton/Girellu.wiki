@@ -5,9 +5,9 @@
 ### Install Content Manager (CM)
 | ![cm](https://user-images.githubusercontent.com/90503800/138022440-c76402df-9511-4533-9a10-4ed08e7bfe72.png) |
 |:---:|
-| 1. Go to Content Manager [GitHub releases][1] and look for a release with the *Latest release* tag and download its ZIP file. |
+| 1. Go to Content Manager [GitHub Releases][1] and look for a release with the *Latest release* tag, then download its ZIP file. |
 | ![cm2](https://user-images.githubusercontent.com/90503800/138022441-a1aa03dc-0dc4-47fa-b68c-34f0d3dda11b.png) |
-| 2. Unzip the ZIP file in the download folder. |
+| 2. Unzip the ZIP file in the Downloads folder. |
 
 ### Install Custom Shaders Patch (CSP)
 | ![csp](https://user-images.githubusercontent.com/90503800/138022444-a0af16be-f587-4f74-ac6d-ed82681aa44c.png) |
@@ -15,37 +15,39 @@
 | 1. Download Custom Shaders Patch through Content Manager. |
 | ![csp2](https://user-images.githubusercontent.com/90503800/138022445-149426c8-daa8-4b6d-a30d-889931d2b36c.png) |
 | 2. Click the most recent version to update CSP. |
-> CM initially downloads the *recommended*  CSP version, which is typically outdated. Disregard the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord server][2] whether a CSP version is suitable for making screenshots.
+> CM initially downloads the *recommended*  CSP version, which is typically outdated. Disregard the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord][2] server whether a CSP version is suitable for making screenshots.
 
 ### Install Sol WeatherFX
 
-1. Download [Sol][3] through RaceDepartment. Sol supports drag and drop installation with Content Manager. Use Sol "Install Guide" PDF to set up Sol.
+1. Download Sol through [RaceDepartment][3]. Sol supports drag and drop installation with Content Manager. Use Sol "Install Guide" PDF to set up Sol.
 2. Go to Sol Discord server and download the "AC Texture Color Corrections" pack in `#ac-color-corrections`.
 
-> For Sol troubleshooting, seek assistance in the [Sol Discord server][4]. The Sol Discord server does have experimental versions, which are not released on RaceDepartment. Using an experimental Sol version will not negatively impact filter functionality.
+> For Sol troubleshooting, ask in the [Sol Discord][4] server. The Sol Discord server does have experimental versions, which are not released on RaceDepartment. Using an experimental Sol version will not negatively impact filter functionality.
 
 ### Install Filters and Files
-Most filters have support for drag and drop installation with Content Manager. For manual installation, go to Assetto Corsa's Steam file directory (not the document directory) and drag the following files into their respective location:
+Most filters have support for drag and drop installation with Content Manager. For manual installation, go to Assetto Corsa's Steam file directory (do not use the AC directory in Documents) and drag the following files into their respective location:
 
-For filter `.INI` files 
-
-	\assettocorsa\system\cfg\ppfilters
-
-For `.LUA` files that may come with a filter package 
-
-	\assettocorsa\system\cfg\ppfilters\sol_custom_configs
-
-Video Settings shared as `.CMPRESET` belong in
-
-	%localappdata%\AcTools Content Manager\Presets\Video Settings
-
-CSP Settings shared as `.INI` belong in
-
-	%localappdata%\AcTools Content Manager\Presets\Custom Shaders Patch Presets
-
-WeatherFX Scripts shared as `.ZIP` packages containing folders and `.LUA` belong in
-
-	\assettocorsa\extension\weather
+#### AC Directory
+```
+└───assettocorsa
+    ├───extension
+	│   └───weather - # Unzip WFX.ZIP here
+	└───system
+	    └───cfg
+	        └───ppfilters - # Put filter .INI here
+	            └───sol_custom_configs - # Put filter .LUA here
+```
+#### Navigating to Local App Data
+1. Press Windows + R
+2. Type in %localappdata% and click OK.
+```
+└───AppData
+	└───Local
+	    └───AcTools Content Manager
+	        └───Presets
+	            ├───Custom Shaders Patch Presets - # Put CSP settings .INI here
+	            └───Video Settings - # Put video settings .cmpreset here
+```
 
 ___
 ## File Setup
@@ -66,32 +68,26 @@ Original | Modified
 
 | ![read-only](https://user-images.githubusercontent.com/90503800/138022448-281ba059-1729-4cd1-93af-d789f8287a98.png) |
 |:---:|
-| Right click on "assettocorsa.ini" then click on *Properties*. Check the *Read-only* box and click *Apply*. This will ensure the file retains its modified parameters. |
+| Right click on "assettocorsa.ini" then click on *Properties*.<br>Check the *Read-only* box and click *Apply*.<br>This will ensure the file keeps its modified parameters. |
 
 ### Game Settings (Video and CSP preset)
 
-Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, consult the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters--files) for preset installation.
+Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, consult the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
 
 ___
 ## In-Game Workflow
 Prerequisite information for making screenshots:
 * Do not use Assetto Corsa's `PHOTO MODE`; Only use CSP Photo app.
-* Screenshots must be produced **in-game** with `REPLAY MODE`.
+* Screenshots must be made **in-game** with `REPLAY MODE`.
 	- Motion shots are not possible without Replay mode
 	- CSP graphical features do not work in AC Showroom
 
 There are two free roam cameras which are activated by pressing F5 and F7 key. F5 camera directly links the camera to the car, while F7 camera is unlinked from the car. Both cameras have different movement and controls. It is recommended to use F7 camera rather than F5 camera.
 
-Camera Controls | F5 Camera | F7 Camera 
-:---:|:---:|:---:
-Movement | WASD | Arrow keys 
-Roll | F/G or B/V | None, use CSP Photo app
-Up/Down | C/Z | Page Up/Page Down
-FOV | Numpad +/- | Scroll wheel Up/Down
-Speed | Shift/Tab | Ctrl/Shift
-Camera Focus<br>(focus on mouse cursor) | Ctrl and Left Mouse Button or End key | Ctrl and Left Mouse Button or End key
+#### Camera Controls
+<table><thead><tr><td align="center"><strong>Movement</strong></td><td align="center"><strong>F5 Camera</strong></td><td align="center"><strong>F7 Camera</strong></td></tr></thead><tbody><tr><td align="center">Roll</td><td align="center">WASD</td><td align="center">Arrow keys</td></tr><tr><td align="center">Up/Down</td><td align="center">C/Z</td><td align="center">Page Up/Page Down</td></tr><tr><td align="center">FOV</td><td align="center">Numpad +/-</td><td align="center">Scroll wheel Up/Down</td></tr><tr><td align="center">Speed</td><td align="center">Shift/Tab</td><td align="center">Ctrl/Shift</td></tr><tr><td align="center">Focus Camera<br>(focus on mouse cursor)</td><td align="center" colspan="2">Ctrl and Left Mouse Button or End key only</td></tr></tbody></table>
 
-[1]: https://github.com/gro-ove/actools/releases "CM Repository"
-[2]: https://discord.gg/SWryb5V "CSP Discord Invite"
-[3]: https://www.racedepartment.com/downloads/sol.24914/ "Sol Download"
-[4]: https://discord.gg/7YVrS4ydaA "Sol Discord Invite"
+[1]: https://github.com/gro-ove/actools/releases "GitHub Repository"
+[2]: https://discord.gg/SWryb5V "Discord Invite"
+[3]: https://www.racedepartment.com/downloads/sol.24914/ "RaceDepartment"
+[4]: https://discord.gg/7YVrS4ydaA "Discord Invite"
