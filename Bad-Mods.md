@@ -1,4 +1,3 @@
-# Bad Mods
 [Paid Mods](#paid-mods)
 
 [Cars](#Cars)
