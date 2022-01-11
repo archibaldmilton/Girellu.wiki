@@ -1,7 +1,11 @@
 <table align="center"><tbody><tr><td align="center"><strong>This is a guide on how to set up Assetto Corsa for making screenshots.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022446-23e431ab-c7c2-4dc3-94c3-bd96998246a7.png"></td></tr></tbody></table>
 
 ### Install Content Manager (CM)
-<table align="center"><tbody><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022440-c76402df-9511-4533-9a10-4ed08e7bfe72.png"></td></tr><tr><td align="center">1. Go to Content Manager [GitHub Releases][1] and look for a release with the *Latest release* tag, then download its ZIP file.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022441-a1aa03dc-0dc4-47fa-b68c-34f0d3dda11b.png"></td></tr><tr><td align="center">2. Unzip the ZIP file in the Downloads folder.</td></tr></tbody></table>
+|![](https://user-images.githubusercontent.com/90503800/138022440-c76402df-9511-4533-9a10-4ed08e7bfe72.png)|
+|:---:|
+|1. Go to Content Manager [GitHub Releases][1] and look for a release with the *Latest release* tag, then download its ZIP file.|
+|![](https://user-images.githubusercontent.com/90503800/138022441-a1aa03dc-0dc4-47fa-b68c-34f0d3dda11b.png)| 
+|2. Unzip the ZIP file in the download folder.|
 
 ### Install Custom Shaders Patch (CSP)
 <table align="center"><tbody><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022444-a0af16be-f587-4f74-ac6d-ed82681aa44c.png"></td></tr><tr><td align="center">1. Download Custom Shaders Patch through Content Manager.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022445-149426c8-daa8-4b6d-a30d-889931d2b36c.png"></td></tr><tr><td align="center">2. Click the most recent version to update CSP.</td></tr></tbody></table>
