@@ -4,6 +4,7 @@
 * [Screenshot Guide](https://github.com/archibaldmilton/Girellu/wiki/Screenshot-Guide)
 
 ### List of Assetto Mods
-* [Good Mods](https://github.com/archibaldmilton/Girellu/wiki/Good-Mods)
-* [Bad Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
+* [List of Assetto Mods](https://github.com/archibaldmilton/Girellu/wiki/List-of-Assetto-Mods)
+	- [Good Mods](https://github.com/archibaldmilton/Girellu/wiki/Good-Mods)
+	- [Bad Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
 * [Comparison](https://github.com/archibaldmilton/Girellu/wiki/Comparison)
