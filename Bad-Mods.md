@@ -12,7 +12,7 @@
 You're more than welcome to read up on why you may find yourself or your group on this list [here](https://github.com/archibaldmilton/Girellu/wiki/List-of-Assetto-Mods)
 
 ## Paid Mods
-These are paid mods made by either individuals or groups of people that you should avoid giving your money to, as they aren't of the best quality possible, especially not for the amount(s) they charge. Not all mods on here are pay once and go, creators with Patreons will be listed here as well.
+These are paid mods made by either individuals or groups of people that you should avoid giving your money to, as they aren't of the best quality possible, especially not for the amount(s) they charge. Not all mods on here are pay once and go, creators with Patreon accounts will be listed here as well.
 
 	AssettoDrive
 	Assetto Corsa Pursuit
@@ -41,6 +41,7 @@ These are paid mods made by either individuals or groups of people that you shou
 ### Cars - \#
 <sub><sup>[Back To Index](#cars)</sub></sup>
 
+    101Creative
 	76 Garage
 
 ### Cars - A
@@ -64,6 +65,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	ADG
 	Akuma
 	ARTKato
+    Aruson
 	ATCC
 	Assetto Corsa Gold
 	Assetto Garage
@@ -133,6 +135,7 @@ These are paid mods made by either individuals or groups of people that you shou
 ### Cars - F
 <sub><sup>[Back To Index](#cars)</sub></sup>
 
+    Fazani
 	FD Replicas
 	FDAC
 	FDC
@@ -200,6 +203,7 @@ These are paid mods made by either individuals or groups of people that you shou
 ### Cars - M
 <sub><sup>[Back To Index](#cars)</sub></sup>
 
+    M.A Garage
 	MadZ
 	Midnight Wanderers
 	Mischief
@@ -234,8 +238,10 @@ These are paid mods made by either individuals or groups of people that you shou
 
 	RallyWorld
 	RaceManiacs
+    RemZona modding
 	RCH
 	RBMS
+    Redlex
 	Reign
 	Revenge Garage
 	Rider Corsa
@@ -246,6 +252,7 @@ These are paid mods made by either individuals or groups of people that you shou
 	Rotang Clan
 	RUS180
 	RTCG (Rudolf The Car Guy)
+    RVZ
 	
 ### Cars - S
 <sub><sup>[Back To Index](#cars)</sub></sup>
@@ -325,6 +332,7 @@ These are paid mods made by either individuals or groups of people that you shou
 #### Car Authors
 
 	Adriano Cotta Ramusino
+    Adriaan
 	Alice Umberto G.
 	Alexandre Dantas (hotstyle_mods)
 	Bazza von Dutch
@@ -339,20 +347,27 @@ These are paid mods made by either individuals or groups of people that you shou
 	EarthWormJim90
 	Ewan Huzami
 	Esprit3905
+    Flores Bruno
 	Greg Oganesanov
 	JakubP
 	Jaqory
+    Javier
 	Juise
 	Lucas Macedo
 	Lu Thua Kien
+    Lynxkenny
 	Kami
 	Kamil Cader
 	KENNETH
+    KillinRC
+    Markoss Kass
 	Miguel Silva
 	Mike Rudland
 	Mike Goulioumis
 	Mike173
+    MoulagaZzZ
 	Nizar Razzouk
+    Opperslang
 	pclipse
 	PedroBLR
 	Reiner Henrich
