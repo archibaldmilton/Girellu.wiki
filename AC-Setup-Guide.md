@@ -1,4 +1,4 @@
-<table align="center"><tbody><tr><td align="center"><strong>This is a guide on how to set up Assetto Corsa for making screenshots.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022446-23e431ab-c7c2-4dc3-94c3-bd96998246a7.png"></td></tr></tbody></table>
+<table align="center"><tbody><tr><td align="center"><strong>This is a guide on how to set up Assetto Corsa.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022446-23e431ab-c7c2-4dc3-94c3-bd96998246a7.png"></td></tr></tbody></table>
 
 ### Install Content Manager (CM)
 |![](https://user-images.githubusercontent.com/90503800/138022440-c76402df-9511-4533-9a10-4ed08e7bfe72.png)|
@@ -59,21 +59,6 @@ ___
 ### Game Settings (Video and CSP preset)
 
 Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, consult the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
-
-___
-## In-Game Workflow
-Prerequisite information for making screenshots:
-* Do not use Assetto Corsa's `PHOTO MODE`; Only use CSP Photo app.
-* Screenshots must be made **in-game** with `REPLAY MODE`.
-	- Motion shots are not possible without Replay mode
-	- CSP graphical features do not work in AC Showroom
-
-There are two free roam cameras which are activated by pressing F5 and F7 key. F5 camera directly links the camera to the car, while F7 camera is unlinked from the car. Both cameras have different movement and controls. It is recommended to use F7 camera rather than F5 camera.
-
-<h4 align="center">Camera Controls</h4>
-
-<table align="center"><thead><tr><td align="center"><strong>Movement</strong></td><td align="center"><strong>F5 Camera</strong></td><td align="center"><strong>F7 Camera</strong></td></tr></thead><tbody><tr><td align="center">Roll</td><td align="center">WASD</td><td align="center">Arrow keys</td></tr><tr><td align="center">Up/Down</td><td align="center">C/Z</td><td align="center">Page Up/Page Down</td></tr><tr><td align="center">FOV</td><td align="center">Numpad +/-</td><td align="center">Scroll wheel Up/Down</td></tr><tr><td align="center">Speed</td><td align="center">Shift/Tab</td><td align="center">Ctrl/Shift</td></tr><tr><td align="center">Focus Camera<br>(focus on mouse cursor)</td><td align="center" colspan="2">Ctrl and Left Mouse Button or End key only</td></tr></tbody></table>
-
 
 [1]: https://github.com/gro-ove/actools/releases "GitHub Repository"
 [2]: https://discord.gg/SWryb5V "Discord Invite"
