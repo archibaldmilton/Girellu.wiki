@@ -59,8 +59,6 @@ The following are reputable paid modding groups which produce “decent” to ex
 ### Fictional
 [Jakoman ![][RD]](https://www.racedepartment.com/members/jakoman3.329962/#resources)
 
->Due to recent developments in the modding community, PPC will (hopefully) temporarily closing down it's mod-releases channel.
-
 ## Tracks
 Tracks that are handled by competent people with a lot of experience and aren't just obtuse *rFactor 2* conversions or *Race Track Builder* abominations.
 
@@ -85,7 +83,7 @@ Tracks that are handled by competent people with a lot of experience and aren't 
 [LeMax ![][LM]](https://www.lemaxsimracing.com/assettocorsa)
 
 ## Post-Process Filters
-[Girellu filters](/releases/filters)
+[Girellu filters](https://github.com/archibaldmilton/Girellu/tree/master/Releases/Filters)
 
 [RD]: https://www.google.com/s2/favicons?domain=www.racedepartment.com "RaceDepartment"
 [FB]: https://www.google.com/s2/favicons?domain=www.facebook.com "Discord"
