@@ -15,8 +15,8 @@
 4.1 : [engine.ini](#41--engineini)
 
 5.0 : [Disclaimer](#50--disclaimer)<br>
-5.1 : [Process outline](#51--processoutline)<br>
-5.2 : [Suspension geometry](#52--suspensiongeometry)<br>
+5.1 : [Process outline](#51--process-outline)<br>
+5.2 : [Suspension geometry](#52--suspension-geometry)<br>
 5.3 : [Suspension geometry continued](#53--suspension-geometry-continued)
 
 6.0 : [Advice for engines](#60--advice-for-engines)
