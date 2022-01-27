@@ -1,12 +1,12 @@
 ## 0.0 : Table of contents
 
-1.0 : [Preface](#10-preface)<br>
-1.1 : [Introduction](#11-introduction)
+1.0 : [Preface](#10--preface)<br>
+1.1 : [Introduction](#11--introduction)
 
-2.0 : [Folder structure](#20-folder-structure)<br>
-2.1 : [car.ini](#21-carini)<br>
-2.2 : [suspensions.ini](#22-suspensionsini)<br>
-2.3 : [suspensions.ini continued](#23-suspensionsini-continued)
+2.0 : [Folder structure](#20--folder-structure)<br>
+2.1 : [car.ini](#21--carini)<br>
+2.2 : [suspensions.ini](#22--suspensionsini)<br>
+2.3 : [suspensions.ini continued](#23--suspensionsini-continued)
 
 3.0 : [tyres.ini](#30--tyresini)<br>
 3.1 : [tyres.ini continued](#31--tyresini-continued)
@@ -19,11 +19,11 @@
 5.2 : [Suspension geometry](#52--suspensiongeometry)<br>
 5.3 : [Suspension geometry continued](#53--suspension-geometry-continued)
 
-6.0 : [Advice for engines](#60-advice-for-engines)
+6.0 : [Advice for engines](#60--advice-for-engines)
 
-7.0 : [Introduction to simulation tires](#70-introduction-to-simulation-tires)<br>
-7.1 : [Considerations for tire parameters](#71-considerations-for-tire-parameters)<br>
-7.2 : [Advice for developing simulation tires](#72-advice-for-developing-simulation-tires)
+7.0 : [Introduction to simulation tires](#70--introduction-to-simulation-tires)<br>
+7.1 : [Considerations for tire parameters](#71--considerations-for-tire-parameters)<br>
+7.2 : [Advice for developing simulation tires](#72--advice-for-developing-simulation-tires)
 
 ___
 ## 1.0 : Preface
