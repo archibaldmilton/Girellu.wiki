@@ -25,7 +25,6 @@
 7.1 : [Considerations for tire parameters](#71--considerations-for-tire-parameters)<br>
 7.2 : [Advice for developing simulation tires](#72--advice-for-developing-simulation-tires)
 
-___
 ## 1.0 : Preface
 
 Due to the wealth of questions regarding beginning or becoming proficient in creating physics for cars specifically in Assetto Corsa, and the lack of proper documentation in an easy-to-access source, I’ve decided to write this document. The purpose of this document is to serve as a source for basic documentation of key physics files and to offer some more meta-focused advice for creators. I am the creator of several car physics modifications for Assetto Corsa, so I believe I have enough insight to deliver a basic understanding of the systems of Assetto Corsa and the physics creation process, but you should take anything written by random people on the internet with a grain of salt. I have no qualifications and you shouldn’t be deluded into thinking I have. I will mainly be focusing on creating physics for roadcars, but the same method should be applicable to anything.
@@ -40,7 +39,6 @@ Special thanks to Ilja Jusupov of Custom Shaders Patch and Content Manager fame 
 <br>
 Arch
 
-___
 ## 1.1 : Introduction
 
 As a physics creator of simulation vehicles, your goal is to obtain real-world information about the vehicle, from now on referred to as “data”, interpret it correctly and input it into the simulation as correct parameters in order to produce an intended input-in, output-out behavior.
@@ -65,7 +63,6 @@ A simple but effective force location based aerodynamics model is also present, 
 
 Various physics parameters may also be changed from a list of predetermined parameters in-game via a specific menu, from now on referred to as the “setup”.
 
-___
 ## 2.0 : Folder structure
 
 ![folder_structure](https://cdn.discordapp.com/attachments/867566005138882570/936111625298124881/unknown.png)
@@ -80,7 +77,6 @@ We will be focusing on the “data” folder in this document, as it contains al
 
 Additionally, other tools provided by the developers of Assetto Corsa can be found in assettocorsa -> sdk -> dev such as “ksSusEditor”, a basic suspension geometry viewer which is compatible with DWB and STRUT layouts.
 
-___
 ## 2.1 : car.ini
 
 car.ini is the central file for the car which determines basic parameters for visuals, physics and interface. I will provide a basic explanation of the important physics related lines.
@@ -140,7 +136,6 @@ Example: BMW E30 1.450,1.260,4.200 total, 1.179,1.339,4.149 sprung.
 “ENGINE_REPAIR_TIME_SEC” “time spent to repair 10% of engine damage”<br>
 “SUSP_REPAIR_TIME_SEC” “time spent to repair 10% of suspension damage”
 
-___
 ## 2.2 : suspensions.ini
 
 suspensions.ini is the file which determines most parameters for the sprung and unsprung mass, placement of the wheels and suspension linkages, stiffness of the springs and dampers etc.
@@ -225,7 +220,6 @@ Example: 0.90 * 20000 = 18000.
  [REAR]<br>
 Same as above.
 
-___
 ## 2.3 : suspensions.ini continued
 
 Location of suspension links are accomplished via an X, Y, Z coordinate system, referenced from the wheel center of one corner. For example 0.100, 0.050, -0.250.
@@ -320,7 +314,6 @@ I shall copy the hints present in KS suspensions.ini files.
 
 As above for RF, LR and RR.
 
-___
 ## 3.0 : tyres.ini
 
 Tyres.ini is the file which controls parameters for the load and slip characteristics, stiffness, damping, resistances, heating etc. of the tire. Assetto Corsa uses an empiric tire model, meaning that you as the physics creator must input parameters and pre-determined look-up tables and the model will generate behavior from them. You do not however directly input physical characteristics like dimensions of the sidewall, or softness of the rubber or whatever such as in some other tire models. However there is a large degree of interactivity within the tire behavior and complex situations can be generated from relatively few inputs resulting in relatively high telemetry correlation of car behavior.
@@ -452,7 +445,6 @@ CPHYS FEATURE DOCUMENTATION WILL COME LATER IN LIMITED FORM.
 
 Same as above.
 
-___
 ## 3.1 : tyres.ini continued
 
 [THERMAL_FRONT]<br>
@@ -464,7 +456,6 @@ HEATING FEATURE DOCUMENTATION WILL COME LATER.
 
 Same as above.
 
-___
 ## 4.0 : drivetrain.ini
 
 Drivetrain.ini is the file which controls parameters for the transmission and differential.
@@ -546,7 +537,6 @@ Refer to Car Analyzer for a visual grapher tool to solve Viscous Coupling torque
 
 MORE DOCUMENTATION ADDED LATER
 
-___
 ## 4.1 : engine.ini
 
 [HEADER]<br>
@@ -637,7 +627,6 @@ LUT example:<br>
 
 “RPM_DAMAGE_K” controls engine damage per second. Example: 1
 
-___
 ## 5.0 : Disclaimer
 
 The author urges that the recipient of this message upon reading this document does not take any of the information presented in the document too literally or mistake it for professional advice. The author is not an expert, but they have created car physics packages for simulation applications long enough to have perhaps something of value to give to the new creators who are eager to improve but cannot find the resources.
@@ -646,7 +635,6 @@ The reader is free to disagree with anything in the document, but the reader is 
 
 The reader should bear in mind that this is largely one person’s approach and view, and it will change from one creator to the other. However there are many useful suggestions for physics creation if simulation accuracy is an importance which will be covered in this document.
 
-___
 ## 5.1 : Process outline
 
 The very first thing one must do when beginning the physics creation process is to consider their subject. Not every car is created equal when it comes to amount and fidelity of data present. Ideally one should make a car that they own themselves and have access to and have acquired detailed data for from road testing and K&C (Kinematics and Compliance) testing, dynamometer testing and wind tunnel testing. 
@@ -671,7 +659,6 @@ Depending on your resources you will need to conduct testing in different ways. 
 
  Ideally you will not so much know what is right in your car, but more so you will know what is wrong and how. The tires will often ultimately be a bigger source of error than anything in your suspension kinematics, drivetrain or aerodynamics. A very good practice is to try to get intended behavior out of the same thing in two different contexts, such as a shared suspension geometry and shared tires mounted on another car with similar, but different parameters. Manufacturers often re-use suspension layouts and some parts, which will give a good opportunity for cross-correlating parameters. Real examples are the rear suspension geometries of the S-chassis of cars compared to the same generation’s Skyline cars, or the rear suspension geometries of the JZA80 compared to the JZZ30.
 
-___
 ## 5.2 : Suspension geometry
 
 When enough relevant information to somewhat form a car has been gathered, personally I move on to making the suspension geometry. Laser scans of the coordinates is one of the best resources, so are CAD models from the manufacturer. High-definition schematics of the suspension in orthogonal views are also useful. A basic method is to determine a pixel size from a known dimension, like the brake disc diameter, then measure the amount of pixels from the center of the wheel or another reference point and convert it into a metric value. For example if you know that 2px equals 1mm, you will calculate 1 / 2 = 0.5mm per px. That is your constant which you use to multiply your pixel measurements with.
@@ -700,7 +687,6 @@ Combination suspension types such as Z-axle as present in the E36/E46 and Out-of
 
 ![](https://media.discordapp.net/attachments/867566005138882570/936161037022019584/unknown.png)
 
-___
 ## 5.3 : Suspension geometry continued
 
 When beginning geometry building, the first thing you should determine is the most suitable TYPE to be used. Commonly DWB is most capable, but MacPherson, Chapman and other struts should be usually done via STRUT. Completely solidly coupled rear geometries may be created with AXLE, but beware that beam-axles are NOT completely solidly coupled and may be best served by a DWB implementation using the rear ARB to produce coupling similar to the torsional stiffness of the beam-axle. Trailing arms are best suited to be made via DWB. Multilink geometries with a short-arm long-arm arrangement are also best suited to be made via DWB. A good understanding of DWB suspension will allow a reasonable implementation of many suspension types. When building geometries, remember to place the suspension points inside of the actual balljoint and slide joint center. The geometric angle of the arm section is not relevant. Search for images of cutouts of balljoints and bushings to get a better idea. 
@@ -736,7 +722,6 @@ Note: The squat and lift resistance caused by anti-effects applies to internal f
 
 Note also that due to relatively low compliance of Assetto Corsa’s suspension arms and lack of subframe bushing simulation, wheel-hop and other such effects are not present.
 
-___
 ## 6.0 : Advice for engines
 
 It would be advisable to begin by finding manufacturer quoted power and torque values and dynamometer charts for your specific engine. Make sure to do the conversions for units properly. Assetto Corsa uses Nm wheel-torque inputs. There are some things which must be considered when creating engines from dynamometer charts, specifically for turbocharged engines. I will produce an imagined scenario using https://acstuff.ru/u/torque-helper/ which is also a suitable tool to build curves with.
@@ -751,7 +736,6 @@ The above curve shows an example of a more suitable curve for use inside Assetto
 
 Take care not to fall into the trap of trying to match a dynamometer curve very literally. Even the most precise dyno will have variance on a per-run basis, with the curve changing shape subtly and power/torque peaks and valleys changing in magnitude and position. There can also be significant magnitude differences between any given dyno, especially if the measurement was done in different conditions. Manufacturer’s claimed curves can sometimes be more truthful than dynamometer results, although be wary of abstractions or idealizations. Bear in mind also that drivetrain losses are not constant and will typically increase somewhat linearly with increasing RPM, so a wheel-torque graph might have percentually higher low-end torque compared to a crank-torque graph. Bear in mind also that throttle application may not be immediate in real dyno runs, while in Assetto Corsa, the curve should be built with the assumption of 100% throttle application at all times.
 
-___
 ## 7.0 : Introduction to simulation tires
 
 As I am not a simulation application developer and have not created tire models, I will not talk about the technical specifics of tire modeling too much. I am wholly unqualified to make statements about that. At most I have an “academic understanding” of tire modeling, which means I don’t have any understanding. I’m sure I mischaracterized AC’s model earlier as well, that is fine. Correct me later. However I will offer a perspective on how to think about tire simulation in a practical manner within the context of a real-time driving simulator for hobbyist use. Perhaps some of my views will aid creators in extracting more promising behavior with better tire parameters and avoid some headaches and misconceptions. I will not discuss telemetry correlation as I only have limited experience in doing it.
@@ -762,7 +746,6 @@ By narrowing down the likely range for acceptable parameters and establishing so
 
 Assetto Corsa’s tire model has one main benefit over many other real-time simulation models, namely that the amount of inputs is relatively low but the behavior generated is quite dynamic and appropriate in most situations. A classical type of tire model such as Pacejka would require look-up tables and inputs for several more parameters, many of which no good data exists for.
 
-___
 ## 7.1 : Considerations for tire parameters
 
 Earlier I said Assetto Corsa is a tire load and slip simulator. While not entirely true, as the behavior of the unsprung mass and chassis are considered and there are various other effects such as driving torque or aerodynamics, they all ultimately influence the tire slip or load, which are the deciding factors for “grip”. Even alignment changes effectively only change the load sensitivity or slip characteristics of the tire.
@@ -773,7 +756,6 @@ The aim in tire development then could be said to be to optimize the tire load a
 
 Luckily, steady-state characteristics are not that difficult to reasonably match to reality, so much of the difficulty in finding tire parameters comes from matching the transient effects. It is difficult to change only the transient behavior of the tire without also influencing the steady-state behavior. There may be multiple parameter combinations which all provide sufficient correlation within a limited scope of analysis. Flawed assumptions for parameter ranges might make efforts futile, so finding a “likely best option” for tire parameters is one main goal of tire development for a car package.
 
-___
 ## 7.2 : Advice for developing simulation tires
 
 I will not cover telemetry correlation with much detail in this document as I mostly have secondhand and consultation experience in the area. Instead I will offer some practical advice for creating a reasonable tire parameter set within Assetto Corsa, although the meta-textual advice mostly transfers over to any other sound empiric real-time tire model. I’m going to focus on road and sport tires, racing tires can have quite varying characteristics and need to be approached on a case by case basis with more scrutiny than road tires.
