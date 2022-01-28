@@ -1,4 +1,4 @@
-**Prerequisite information**:
+#### Prerequisite information:
 * Read the [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Setup-Guide).
 * Avoid mods in [Bad  Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods).
 

@@ -175,7 +175,7 @@ suspensions.ini is the file which determines most parameters for the sprung and 
 
 “ROD_LENGTH” controls the suspension height. A ROD_LENGHT value which matches up with the suspension travel value will result in the suspension loading in at the design height, or the height that the coordinate points for the arms are inputted in and all of the lines are referenced from. Suspension travel is the amount of static spring deflection for that wheel, from now on referred to as “SUSTRVL”. Input is in meters, with more negative being compression, from now on referred to as “bump”, and more positive being extension, from now on referred to as “rebound”.
 
- 
+
 “HUB_MASS” controls the mass of the unsprung portion for one wheel. With AXLE, it controls the portion for both wheels. Take care to include the actual unsprung distribution, as parts of the assembly are shared with the sprung mass, such as struts and driveshafts.
 
 NOTE: STRUT suspension types convert per-corner 20% of HUB_MASS as a sprung mass, placed probably between STRUT_TYRE and STRUT_CAR. Additionally, 20% of original HUB_MASS per corner is added as sprung mass at the sprung CG. You must enter a higher HUB_MASS value for STRUT to attain intended values.<br>
@@ -235,7 +235,7 @@ Positive values on Z refer to positioning in front of the wheel center, while ne
 NOTE: AXLE suspension type references the points from the center of the axle instead of the wheel.
 
 To start off, use the in-game “suspensions” app to analyze the positions of links and become comfortable with viewing assemblies. knSusEditor is also suitable for viewing DWB and STRUT suspensions. I will provide a list of the lines used for each suspension type. The order of the lines is not particularly important, but I suggest sticking to one standard format.
- 
+
 TYPE=STRUT<br>
 STRUT_CAR=<br>
 STRUT_TYRE=
@@ -329,7 +329,7 @@ Tyres.ini is the file which controls parameters for the load and slip characteri
 
 [COMPOUND_DEFAULT]<br>
 “INDEX” controls the default tire that is loaded in the setup. The first tire set is entry 0, while the second is 1 etc. Bear in mind that currently, default pressure for the tire is loaded only from index 0 regardless of what is selected.
- 
+
 [FRONT]<br>
 Add ” _X” for every further compound. Example: FRONT_1 for the 2nd tire set in the index.
 
@@ -377,6 +377,7 @@ The formula for formula based camber sensitivity is :
 1\*(1.0 - (camberRAD\*DCAMBER_0 + camberRAD^2 \* DCAMBER_1))
 
 Where camberRAD refers to the absolute value of the camber angle in radians. 
+
 “DCAMBER_LUT” specifies the LUT used for LUT based camber sensitivity. Example : tire_example_camber.lut. Lut input is angle in degrees and output is grip in percent. Example LUT format : 
 
 -1|1.04<br>
@@ -774,8 +775,9 @@ Once tire performance is reasonable, if the suspension can be thought of to be r
 
 Approximate values for FRICTION_LIMIT_ANGLE can be obtained via comparing the steering angle trace of the real car to the sim car, assuming linear steering racks and correct implementation of the rest of the physics. Due to the relatively low lateral grip loss of real tires, this may not be very accurate, so I personally suggest to stay above 0.25deg increments for changes if precise data is not present. If more compliance is needed in the tire behavior, I would suggest raising FLEX_GAIN first before raising FRICTION_LIMIT_ANGLE very much. Pay attention to CX_MULT as well; some tires might require noticeable deviations from 1.0. Perhaps as a guideline, tighter performance tire types might need >1.0, while older more compliant types might need <1.0. 
 
-COMBINED_FACTOR of even 2.20 might be reasonable for modern tires, but it will depend on what DY and DX curve you are using. Possibly, older tire types such as road bias tires might not have very much COMBINED_FACTOR, but it is an apparent commonality for modern radial tires. Beware of setting COMBINED_FACTOR too high to account for insufficient DX.
-At the risk of being misquoted, tires in real life have relatively low lateral slip loss and relatively high longitudinal slip loss. In vanilla AC, the FALLOFF_LEVEL and FALLOFF_SPEED are shared between both directions. For a generic road tire, perhaps a LEVEL of 0.80 and SPEED of 3.0 is a suitable compromise. Documentation for cphys features may come later. 
+COMBINED_FACTOR of even 2.20 might be reasonable for modern tires, but it will depend on what DY and DX curve you are using. Possibly, older tire types such as road bias tires might not have very much COMBINED_FACTOR, but it is an apparent commonality for modern radial tires. Beware of setting COMBINED_FACTOR too high to account for insufficient DX.<br>
+At the risk of being misquoted, tires in real life have relatively low lateral slip loss and relatively high longitudinal slip loss. In vanilla AC, the FALLOFF_LEVEL and FALLOFF_SPEED are shared between both directions. For a generic road tire, perhaps a LEVEL of 0.80 and SPEED of 3.0 is a suitable compromise. Documentation for cphys features may come later.
+
 Do not ignore the effects of heat when comparing behavior to real life. Surface temperature changes rapidly mid-corner, and while some car layouts might not see very much dynamic balance change from braking to apex and apex to exit, it is significant for layouts with very biased load or tire-use bias, particularly front-drive, front engine and rear drive, rear-engine vehicles.
 
 Unfortunately heating behavior in vanilla is unsuitable, so compromises might need to be made for vanilla heating models. Due to relative complexity and nothing being set in stone for cphys heat, documentation is not currently included. Please refer to cars that the author has created, particularly the latest “Data Replacements” updated during 2021 and later on the RaceDepartment website in the “Cars” section. For most use cases for roadcar type vehicles, vanilla style heat may be used without dramatically influencing the subjective experience of using the car, but it is worth studying cphys heat once basic tire parameters are well understood by the reader.
