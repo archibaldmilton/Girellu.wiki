@@ -1,3 +1,5 @@
+# Download the physics pipeline ZIP file with its .doc and **.xlsx** (calculators/helpers) files: [PHYSICS_PIPELINE_PUBLIC_0.7.zip](https://github.com/archibaldmilton/Girellu/files/7994176/PHYSICS_PIPELINE_PUBLIC_0.7.zip "Physics Pipeline ZIP").
+
 ## 0.0 : Table of contents
 
 1.0 : [Preface](#10--preface)<br>
@@ -144,16 +146,19 @@ suspensions.ini is the file which determines most parameters for the sprung and 
 “VERSION” controls the version of the suspensions that the engine will load. It does NOT represent the development version of the car. Acceptable inputs are 1 through 4, with 4 being preferred as it includes latest features. Recommended input is 4.
 
 [_EXTENSION]<br>
-“TORQUE_MODE_EX” controls the version of internal force calculation used by cphys. Acceptable inputs are 0 through 2. 0 produces vanilla behavior, while 2 is corrected behavior for DWB and ML suspensions. 1 should not be used as it is a faulty implementation. Input 2 is recommended when using accurate suspension geometry. Currently, STRUT suspensions do not benefit from EX modes. Note also that AXLE suspension does not require internal force correction. Note also that only drive internal forces are affected; axles not driven will not suffer from issues. Beware of using 2 for FWD or AWD cars as currently there are some FFB bugs present if applied to the steered axle.
+“VERSION” controls the version of the suspensions that the engine will load. It does NOT represent the development version of the car. Acceptable inputs are 1 through 4, with 4 being preferred as it includes latest features. Recommended input is 4.
 
-“FIX_PROGRESSIVE_RATE” is a fix for progressive spring rates via cphys.
+[_EXTENSION]
+“TORQUE_MODE_EX” controls the version of internal force calculation used by Cphys. Acceptable inputs are 0 through 2. 0 produces vanilla behavior, while 2 is corrected behavior for DWB, ML and STRUT suspensions. 1 should not be used as it is a faulty implementation. Input 2 is recommended when using accurate suspension geometry. Note that AXLE suspension does not require internal force correction. Note also that only drive internal forces are affected; axles not driven will not suffer from issues.
 
-“USE_DWB2” toggles various more comprehensive cphys DWB suspension features on or off. Inputs are 0 for off, 1 for on. To avoid issues and bugs, recommended version is 0 when not using DWB2 features.
+“FIX_PROGRESSIVE_RATE” is a fix for progressive spring rates via Cphys.
+
+“USE_DWB2” toggles various more comprehensive Cphys DWB suspension features on or off. Inputs are 0 for off, 1 for on.
 
 [BASIC]<br>
 “WHEELBASE” controls the longitudinal dimension between the front and rear axle. Input is in meters.
 
-“CG_LOCATION” controls the distribution of the SPRUNG MASS over the wheels. It is NOT the total car CG. Input is percent, for example 50% = “0.50”. 
+“CG_LOCATION” controls the distribution of the SPRUNG MASS over the wheels. It is NOT the total car CG. Input is percent, for example 50% = 0.50.
 
 [ARB]<br>
 “FRONT” controls the WHEELRATE of the front ARB. Input is in N/m.
@@ -316,7 +321,7 @@ As above for RF, LR and RR.
 
 ## 3.0 : tyres.ini
 
-Tyres.ini is the file which controls parameters for the load and slip characteristics, stiffness, damping, resistances, heating etc. of the tire. Assetto Corsa uses an empiric tire model, meaning that you as the physics creator must input parameters and pre-determined look-up tables and the model will generate behavior from them. You do not however directly input physical characteristics like dimensions of the sidewall, or softness of the rubber or whatever such as in some other tire models. However there is a large degree of interactivity within the tire behavior and complex situations can be generated from relatively few inputs resulting in relatively high telemetry correlation of car behavior.
+Tyres.ini is the file which controls parameters for the load and slip characteristics, stiffness, damping, resistances, heating etc. of the tire. Assetto Corsa uses a semi-empiric tire model, meaning that you as the physics creator must input parameters and pre-determined look-up tables and the model will generate behavior from them. You do not however directly input physical characteristics like dimensions of the sidewall, or softness of the rubber or whatever such as in some other tire models. However there is a large degree of interactivity within the tire behavior and complex situations can be generated from relatively few inputs resulting in relatively high telemetry correlation of car behavior.
 
 [HEADER]<br>
 “VERSION” controls the tire model version that the engine will load. Multiple inputs are available, but the current relevant one is 10. The suggested input is 10.
@@ -354,19 +359,25 @@ Add ” _X” for every further compound. Example: FRONT_1 for the 2nd tire set 
 0 |100<br>
 30 |90
 
-“SPEED_SENSITIVITY” controls the mechanical and chemical speed sensitivity of the tire. NEEDS MORE DOCUMENTATION. 
+“SPEED_SENSITIVITY” controls the mechanical and chemical speed sensitivity of the tire. Good value is generally around 0.002.<br>
+force/(speed_sensitivity \* ((sin(slip_angle_rad) \* m/s)^2+(cos(slip_angle_rad) \* m/s \* slip_ratio)^2)^(0.5) + 1.0)<br>
+OR<br>
+1/( total tire slip in m/s \* speed_sensitivity + 1)
 
 “RELAXATION_LENGTH” controls the relaxation length input used by the complex interaction of the tire model. It is not comparable to real-world relaxation length values. Typical values range around 0.0700 to 0.1200. The input is in meters.
 
-“ROLLING_RESISTANCE_0” is the constant parameter used in RR calculations. NEEDS MORE DOCUMENTATION.
+“ROLLING_RESISTANCE_1” is the squared velocity parameter used in RR calculations.<br>
+pgain=1+(PRESSURE_IDEAL / current_pressure - 1) \* PRESSURE_RR_GAIN
+RR=(ROLLING_RESISTANCE_0 + ROLLING_RESISTANCE_1 \* V^2) \* pgain
+Divide by 1000<br>
+Load Curve Helper has a solver.
 
-“ROLLING_RESISTANCE_1” is the squared velocity parameter used in RR calculations. NEEDS MORE DOCUMENTATION.
-
-“ROLLING_RESISTANCE_SLIP” controls rolling resistance gain from tire slip. Typical values in KS tires are observed to be 20~ times too high. A value of 0 is acceptable as well.
+“ROLLING_RESISTANCE_SLIP” controls rolling resistance gain from tire slip. Typical values in KS tires are observed to be 20~ times too high. Decent value for Cphys is around 800~, perhaps lower for vanilla such as 300~.
 
 “FLEX” is an outdated tire profile flex input. Must be included for the suggested tire version to load, but is otherwise unused.
 
-“CAMBER_GAIN” controls the amount of camber thrust. It is slip angle gain from camber angle. Typical value of 0.100 is acceptable. NEEDS MORE DOCUMENTATION.
+“CAMBER_GAIN” controls the amount of camber thrust. It is a slip angle shift from camber angle. Typical value of 0.100 is acceptable.<br>
+CAMBER_GAIN * sin(camber)
 
 “DCAMBER_0” is the first parameter used by formula based camber sensitivity.
 
@@ -375,8 +386,6 @@ Add ” _X” for every further compound. Example: FRONT_1 for the 2nd tire set 
 The formula for formula based camber sensitivity is :
 
 1\*(1.0 - (camberRAD\*DCAMBER_0 + camberRAD^2 \* DCAMBER_1))
-
-Where camberRAD refers to the absolute value of the camber angle in radians. 
 
 “DCAMBER_LUT” specifies the LUT used for LUT based camber sensitivity. Example : tire_example_camber.lut. Lut input is angle in degrees and output is grip in percent. Example LUT format : 
 
@@ -394,9 +403,9 @@ Where camberRAD refers to the absolute value of the camber angle in radians. 
 
 “PRESSURE_SPRING_GAIN” controls the springrate gain of the tire from the PRESSURE_STATIC value for every one psi. Value is in N/m.
 
-“PRESSURE_FLEX_GAIN” controls the flex gain of the tire from the PRESSURE_IDEAL value for every one psi. NEEDS MORE DOCUMENTATION.
+“PRESSURE_FLEX_GAIN” controls the flex gain of the tire from the PRESSURE_IDEAL value for every one psi. Typical KS values are backwards, and input should be negative. Tires typically gain compliance with higher pressure. NEEDS MORE DOCUMENTATION.
 
-“PRESSURE_RR_GAIN” controls the flex gain of the tire from the PRESSURE_IDEAL value for every one psi. NEEDS MORE DOCUMENTATION.
+“PRESSURE_RR_GAIN” controls the RR gain of the tire from the PRESSURE_IDEAL value for every one psi. NEEDS MORE DOCUMENTATION.
 
 “PRESSURE_D_GAIN” controls the grip loss for every one psi under and above PRESSURE_IDEAL. For example a value of 0.004 means a loss of 0.4% DY and DX for every one psi deviating from optimal pressure.
 
@@ -426,19 +435,19 @@ Example LUT format:
 
 “FLEX_GAIN” is a parameter in the contact patch flex equations. It cannot be compared to real-world values as the interactivity is high within the tire model. It is additive to the slip angle. The author is unaware of the specific formula(s) used by the engine. An approximation would be that FLEX_GAIN gets added to FRICTION_LIMIT_ANGLE when load is 2*FZ0, however this is not completely truthful. The log outputs relevant information for determining the practical effects. The effect appears to be somewhat linear. Typical values for radial tires appear to be around 0.0500 to 0.1200. Most radial tires perhaps end up around 0.0700 to 0.1000. KS values are somewhat non-compliant compared to current understanding.
 
-“FALLOFF_LEVEL” controls the minimum level of grip the tire will produce when fully slipping. In vanilla, the value is shared between lateral and longitudinal, while in real tires lateral dropoff is much lower than longitudinal. It is input in percent, such as 0.80 = 80%. 
+“FALLOFF_LEVEL” controls the minimum level of grip the tire will produce when slipping at infinite SR. In vanilla, the value is shared between lateral and longitudinal, while in real tires lateral dropoff is much lower than longitudinal. It is input in percent, such as 0.80 = 80%.
 
 “FALLOFF_SPEED” controls the speed of grip dropoff after peak slip angle.
 
-Cphys adds additional features which will be outlined later which aid in producing more realistic behavior.
-
-“CX_MULT” controls the cornering stiffness interaction with longitudinal forces. A value of =1.0 means there is no change when longitudinal force is applied, while a >1.0 value increases it, and a <1.0 value decreases it. A >1.0 value will make the tire more “pointy” and a <1.0 value will make the tire more “slidy”.
+“CX_MULT” controls the optimal slipratio longitudinally. 1.0 = same as lateral. Above 1.0 = lower than lateral. Values below 1.0 are not typically recommended because tires are typically stiffer longitudinally than laterally.<br>
+Vanilla: tan(slip_angle_opt) / CX_MULT.<br>
+Cphys: sin(slip_angle_opt) / CX_MULT.
 
 “RADIUS_ANGULAR_K” is an input in the formula for tire radius growth in millimeters from angular speed. Formula: RADIUS_ANGULAR_K * angularVelocity in rad/s.
 
 “BRAKE_DX_MOD” controls how much more longitudinal grip the tire has in braking compared to acceleration. Formula is (1+BRAKE_DX_MOD)*D. For example, a value of 0.02 will provide +2% D when braking, and a value of -0.02 will provide -2% D when braking. Typical values for real tires seem to be around -0.02, but it is an argued topic. It is possibly down to individual tire characteristics.
 
-“COMBINED_FACTOR” controls the combined lateral + longitudinal slip grip gain. Modern tires have been observed to not lose lateral grip when some longitudinal stress is applied. A value of 2.0 is standard ie: traction “circle”, while values above 2.0 will square it out, providing more grip in combined situations. Real tires appear to have somewhat high values, perhaps around 2.15 to 2.25, but this information is subject to change. It is possibly down to individual tire characteristics.
+“COMBINED_FACTOR” controls the combined lateral + longitudinal slip grip gain. Modern tires have been observed to not lose lateral grip when some longitudinal stress is applied. A value of 2.0 is standard ie: traction “circle”, while values above 2.0 will square it out, providing more grip in combined situations. Real tires appear to have somewhat high values, perhaps around 2.1 to 2.3, but this information is subject to change. It is possibly down to individual tire characteristics.
 
 CPHYS FEATURE DOCUMENTATION WILL COME LATER IN LIMITED FORM.
 
@@ -706,7 +715,7 @@ Pictured geometry is S14 rear.
 Example of actual implementation with relatively few issues. Some accuracy in a limited deflection range was sacrificed to maintain much better accuracy when lowered significantly or fitted with “subframe spacers”.
 <br>Pictured geometry is 180SX rear.
 
-When building typical Trailing or Semi-trailing arm geometries, DWB layout should be used. You should locate the CAR side points and weld the upper and lower wishbone CAR points to the true joint locations. Do not weld the TYRE points, I suggest at least 0.10~ separation on Y for upper and lower balljoints. The amount of separation should not be relevant to the kinematics, but an ample amount of separation may perhaps assist in avoiding some unintended forces. The center point of the TYRE points should be the wheel center on Y; the apparent angle of the trailing arm assembly is not relevant, only the geometric angle. The toe arm should be placed along the instant axis ie: WBCAR_STEER on the inboard CAR joint and WBTYRE_STEER on the outboard CAR joint. Beware that in older CSP versions telemetry and UI shows erroneous camber and toe values for suspensions with caster gain, typically toe-out when actual curve is toe-in. Use external software to confirm. A new calculation for UI alignment values has been tested and is likely to be included in later CSP versions. The kinematics are correct however.
+When building typical Trailing or Semi-trailing arm geometries, DWB layout should be used. You should locate the CAR side points and weld the upper and lower wishbone CAR points to the true joint locations. Do not weld the TYRE points, I suggest adequate separation on height for upper and lower balljoints. The amount of separation should not be relevant to the kinematics, but an ample amount of separation may perhaps assist in avoiding some unintended forces. The center point of the TYRE points should be the wheel center on Y; the apparent angle of the trailing arm assembly is not relevant, only the geometric angle. The toe arm should be placed along the instant axis ie: WBCAR_STEER on the inboard CAR joint and WBTYRE_STEER on the outboard CAR joint. Beware that in older CSP versions telemetry and UI shows erroneous camber and toe values for suspensions with caster gain, typically toe-out when actual curve is toe-in. Use external software to confirm. A new calculation for setup screen values (not apps) is included in CSP 0.1.76+. The kinematics are correct however.
 
 ![](https://media.discordapp.net/attachments/867566005138882570/936161037852475392/unknown.png?width=612&height=462)
 
