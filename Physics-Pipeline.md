@@ -1,4 +1,4 @@
-# Download the physics pipeline ZIP file with its .doc and **.xlsx** (calculators/helpers) files: [PHYSICS_PIPELINE_PUBLIC_0.7.zip](https://github.com/archibaldmilton/Girellu/files/7994176/PHYSICS_PIPELINE_PUBLIC_0.7.zip "Physics Pipeline ZIP").
+# Download the physics pipeline ZIP file with  calculators/helpers (.xlsx): [PHYSICS_PIPELINE_PUBLIC_0.7.zip](https://github.com/archibaldmilton/Girellu/files/7994176/PHYSICS_PIPELINE_PUBLIC_0.7.zip "Physics Pipeline ZIP")
 
 ## 0.0 : Table of contents
 

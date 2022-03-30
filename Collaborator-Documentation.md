@@ -11,9 +11,9 @@ ___
 # Content Name
 One sentence description.
 
-![example_screenshot](example1.png)
+![example_screenshot](example1.png "you can create hover comments like so")
 
-![example_screenshot](example2.png)
+![example_screenshot](example2.png "upload image files by dragging and dropping them into the GitHub text editor")
 
 ## Content Description/Notes
 Put the rest of the description here.
@@ -31,7 +31,7 @@ ___
 
 "*Question 1?*"
 
-Answer 1. If you have questions, message @myusername#abcd on Discord .
+Answer 1. If you have questions, message @myusername#1234 on Discord .
 
 "*Question 2!*"
 

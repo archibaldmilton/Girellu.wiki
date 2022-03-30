@@ -1,16 +1,18 @@
 <table align="center"><tbody><tr><td align="center"><strong>This is a guide on how to set up Assetto Corsa.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022446-23e431ab-c7c2-4dc3-94c3-bd96998246a7.png"></td></tr></tbody></table>
 
 ### Install Content Manager (CM)
-|![](https://user-images.githubusercontent.com/90503800/138022440-c76402df-9511-4533-9a10-4ed08e7bfe72.png)|
+
+|![latest](https://user-images.githubusercontent.com/90503800/151738875-e3363906-4820-46fc-9c3e-2da65ece8c62.png)|
 |:---:|
-|1. Go to Content Manager [GitHub Releases][1] and look for a release with the *Latest release* tag, then download its ZIP file.|
-|![](https://user-images.githubusercontent.com/90503800/138022441-a1aa03dc-0dc4-47fa-b68c-34f0d3dda11b.png)| 
+|1. Go to Content Manager's [repository][1] and download its ZIP file with the "Latest" tag.|
+|![folder](https://user-images.githubusercontent.com/90503800/138022441-a1aa03dc-0dc4-47fa-b68c-34f0d3dda11b.png)| 
 |2. Unzip the ZIP file in the download folder.|
 
 ### Install Custom Shaders Patch (CSP)
+
 <table align="center"><tbody><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022444-a0af16be-f587-4f74-ac6d-ed82681aa44c.png"></td></tr><tr><td align="center">1. Download Custom Shaders Patch through Content Manager.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022445-149426c8-daa8-4b6d-a30d-889931d2b36c.png"></td></tr><tr><td align="center">2. Click the most recent version to update CSP.</td></tr></tbody></table>
 
-> CM initially downloads the *recommended*  CSP version, which is typically outdated. Disregard the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord][2] server whether a CSP version is suitable for making screenshots.
+> CM initially downloads the *recommended*  CSP version, which is typically outdated. Ignore the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord][2] server whether a CSP version is suitable for making screenshots.
 
 ### Install Sol WeatherFX
 
@@ -20,9 +22,11 @@
 > For Sol troubleshooting, ask in the [Sol Discord][4] server. The Sol Discord server does have experimental versions, which are not released on RaceDepartment. Using an experimental Sol version will not negatively impact filter functionality.
 
 ### Install Filters and Files
-Most filters have support for drag and drop installation with Content Manager. For manual installation, go to Assetto Corsa's Steam file directory (do not use the AC directory in Documents) and drag the following files into their respective location:
+
+Most filters have support for drag and drop installation with Content Manager. For manual installation, go to Assetto Corsa's Steam file directory (don't use the AC directory in Documents) and drag the following files into their respective location:
 
 #### AC Directory
+
 ```
 └───assettocorsa
     ├───extension
@@ -32,7 +36,9 @@ Most filters have support for drag and drop installation with Content Manager. F
 	        └───ppfilters - # Put filter .INI here
 	            └───sol_custom_configs - # Put filter .LUA here
 ```
+
 #### Navigating to Local App Data
+
 1. Press Windows + R
 2. Type in %localappdata% and click OK.
 ```
@@ -58,9 +64,24 @@ ___
 
 ### Game Settings (Video and CSP preset)
 
-Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, consult the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
+Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, ask the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
 
-[1]: https://github.com/gro-ove/actools/releases "GitHub Repository"
+### Force Feedback (FFB)
+#### Tips
+* Avoid clipping
+	- Check clipping with an app that displays FFB clipping like the KS pedals app or Sidekick.
+* Do not use FFBClip app, it's an app made with flawed intent.
+
+#### General Settings
+* Turn off all of "Effects" and "Miscellaneous" in AC FFB settings
+* Tick "More physically accurate gyro implementation" in CSP FFB Tweaks
+* Do not adjust "Range compression" (default value is 100%) in CSP FFB Tweaks
+* Tick "Range compression assist" in CSP FFB Tweaks
+
+#### Logitech
+* Use 50-70% gain to avoid clipping.
+
+[1]: https://github.com/gro-ove/actools "GitHub Repository"
 [2]: https://discord.gg/SWryb5V "Discord Invite"
 [3]: https://www.racedepartment.com/downloads/sol.24914/ "RaceDepartment"
 [4]: https://discord.gg/7YVrS4ydaA "Discord Invite"

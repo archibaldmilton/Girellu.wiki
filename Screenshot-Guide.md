@@ -1,20 +1,20 @@
 #### Prerequisite information:
-* Read the [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Setup-Guide).
-* Avoid mods in [Bad  Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods).
+* Read [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Setup-Guide)
+* Avoid [Bad  Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
 
 ## General Tips
 ### Put the foreground to one side or corner of the frame
-Put your foreground to one of the sides or corners of your frame. You shouldn't put your foreground right in the middle of the frame unless you can justify it with the background.
+Put your foreground to one of the sides or corners of your frame. You shouldn't put your foreground right in the middle of the frame unless you can synchronize the background with the foreground.
 
 ![Screenshot_tism_bmw_m4_3ddesign_bst_forest_25-10-121-22-53-59](https://user-images.githubusercontent.com/90503800/150292344-94d9fd55-6e78-4dcc-81d5-a78004823459.png)
 
 ### Use lower FOV
-Start with 25 degrees of FOV or less shots first. Get comfortable with composing your pictures like an artist would sketch with his canvas. When you are comfortable with using low FOV, you can start experimenting with different FOV ranges.
+Start with 25° FOV or less shots first. Get comfortable with composing your pictures, like an artist would sketch with his canvas. When you are comfortable with using low FOV, you can start experimenting with different FOV degrees.
 
 ![Screenshot_bk_audi_r8_lms_2019_kyalami_2016_9-5-121-17-38-47](https://user-images.githubusercontent.com/90503800/150296587-da7527c3-d197-4cec-a2c6-9173dbc370f6.png)
 
 ### Use a Reasonable Amount of Depth of Field (DOF)
-DOF usage depends on the situation, for example, shooting closeups may require higher DOF versus shooting motion shots.
+DOF usage depends on the situation, for example, shooting closeups may require higher DOF versus shooting motion shots. Think of providing just the right amount of "depth" in your shot like sprinkling enough salt to *enhance* the flavor but not taste the salt itself.
 
 ![20211125-145441-ks_barcelona-ks_ferrari_sf70h-Photorealistic_HAMZAH](https://user-images.githubusercontent.com/90503800/150297660-5beef789-5b5f-4b7c-ad34-fcf1a9ecdfda.png)
 
@@ -26,7 +26,7 @@ Important information:
 	- Motion shots are not possible without Replay mode
 	- CSP graphical features do not work in AC Showroom
 
-There are two free roam cameras which are activated by pressing F5 and F7 key. F5 camera directly links the camera to the car, while F7 camera is unlinked from the car. Both cameras have different movement and controls. It is recommended to use F7 camera rather than F5 camera.
+There are two free roam cameras, F5 cam and F7 cam. F5 camera directly links car movement to the camera while F7 camera is unlinked from the car. Both cameras have different movement and controls. It is recommended to only use F7 camera rather than F5 camera.
 
 <h4 align="center">Camera Controls</h4>
 
