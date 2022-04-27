@@ -1,1 +1,1 @@
-The Girellu repository and its wiki content serves under a [Non-Profit Open Software License 3.0 (NPOSL-3.0)](../blob/master/LICENSE.md).
+The Girellu repository and its wiki content serves under a [Non-Profit Open Software License 3.0 (NPOSL-3.0)](../blob/master/LICENSE.md)
