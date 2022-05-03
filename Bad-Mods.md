@@ -236,6 +236,7 @@ You can press Ctrl and F to search. If you click one of the links listed below, 
 	Shadow Factory
 	Simply Sideways
 	SimRacersJapan
+        SIMT Settings
 	Simaothekid
 	Slideboizzz
 	SPBC
