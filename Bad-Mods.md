@@ -236,7 +236,7 @@ You can press Ctrl and F to search. If you click one of the links listed below, 
 	Shadow Factory
 	Simply Sideways
 	SimRacersJapan
-        SIMT Settings
+    SIMT Settings
 	Simaothekid
 	Slideboizzz
 	SPBC
@@ -299,14 +299,14 @@ You can press Ctrl and F to search. If you click one of the links listed below, 
 #### Car Authors
 
 	Adriano Cotta Ramusino
-        Adriaan
+    Adriaan
 	Alice Umberto G.
 	Alexandre Dantas (hotstyle_mods)
 	Bazza von Dutch
 	Breanuts
 	Buja Gili
 	Cessna2807
-        Daisuke-san
+    Daisuke-san
 	Dan Gaina
 	Dan Bucsa
 	delpinsky
@@ -315,31 +315,31 @@ You can press Ctrl and F to search. If you click one of the links listed below, 
 	EarthWormJim90
 	Ewan Huzami
 	Esprit3905
-        Flores Bruno
+    Flores Bruno
 	Greg Oganesanov
 	JakubP
 	Jaqory
-        Javier
+    Javier
 	Juise
 	Lucas Macedo
 	Lu Thua Kien
-        Lynxkenny
+    Lynxkenny
 	Kami
 	Kamil Cader
 	KENNETH
-        KillinRC
-        Markoss Kass
+    KillinRC
+    Markoss Kass
 	Miguel Silva
 	Mike Rudland
 	Mike Goulioumis
 	Mike173
-        MoulagaZzZ
+	MoulagaZzZ
 	Nizar Razzouk
-        Opperslang
+    Opperslang
 	pclipse
 	PedroBLR
 	Reiner Henrich
-        Renko
+    Renko
 	Sebastien Dommerdich
 	Satiku
 	Shaun Clarke
