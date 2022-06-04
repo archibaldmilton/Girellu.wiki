@@ -30,11 +30,11 @@ Most filters have support for drag and drop installation with Content Manager. F
 ```
 └───assettocorsa
     ├───extension
-	│   └───weather - # Unzip WFX.ZIP here
-	└───system
-	    └───cfg
-	        └───ppfilters - # Put filter .INI here
-	            └───sol_custom_configs - # Put filter .LUA here
+    │   └───weather - # Unzip WFX.ZIP here
+    └───system
+        └───cfg
+            └───ppfilters - # Put filter .INI here
+                └───sol_custom_configs - # Put filter .LUA here
 ```
 
 #### Navigating to Local App Data
@@ -43,11 +43,11 @@ Most filters have support for drag and drop installation with Content Manager. F
 2. Type in %localappdata% and click OK.
 ```
 └───AppData
-	└───Local
-	    └───AcTools Content Manager
-	        └───Presets
-	            ├───Custom Shaders Patch Presets - # Put CSP settings .INI here
-	            └───Video Settings - # Put video settings .cmpreset here
+    └───Local
+        └───AcTools Content Manager
+            └───Presets
+                ├───Custom Shaders Patch Presets - # Put CSP settings .INI here
+                └───Video Settings - # Put video settings .cmpreset here
 ```
 
 ___
