@@ -1,4 +1,4 @@
-# Download the physics pipeline ZIP file with  calculators/helpers (.xlsx): [PHYSICS_PIPELINE_PUBLIC_0.7.zip](https://github.com/archibaldmilton/Girellu/files/7994176/PHYSICS_PIPELINE_PUBLIC_0.7.zip "Physics Pipeline ZIP")
+# Download the physics pipeline ZIP file with  calculators/helpers (.xlsx): [PHYSICS_PIPELINE_PUBLIC_0.8.zip](https://github.com/archibaldmilton/Girellu/files/9126661/PHYSICS_PIPELINE_PUBLIC_0.8.zip "Physics Pipeline ZIP")
 
 ## 0.0 : Table of contents
 
@@ -109,11 +109,12 @@ Example: BMW E30 1.450,1.260,4.200 total, 1.179,1.339,4.149 sprung.
 
 “STEER_ASSIST” is a gamma function for load-based effects of FFB. It does NOT determine powersteering or anything similar. Values other than 1.0 should generally be avoided. The default setting is 1.0, or linear.
 
-“STEER_LOCK” controls the in-cockpit steering wheel rotation of the car physics. It must be input in as the real-world value and must not be matched to the user’s simulation peripheral wheel. The input is from center to one side, so divide the total range by 2 to solve for STEER_LOCK. Input is in degrees.
+“STEER_LOCK” controls the in-cockpit steering wheel rotation of the car physics. It must be input in as the real-world value and does not need to be matched to the user’s simulation peripheral wheel. The input is from center to one side, so divide the total range by 2 to solve for STEER_LOCK. Input is in degrees.
 
-“STEER_RATIO” controls the simulated steering ratio of the steering rack (NOT the actual steering ratio of the wheels) and is used in solving the roadwheel’s steering angle. The real-world value should be entered.
+“STEER_RATIO” controls the effective steering ratio and is used in solving the roadwheel’s steering angle. The real-world rack’s value should be entered if in doubt.
 
-“LINEAR_STEER_ROD_RATIO” must be input manually and is used in solving the roadwheel’s steering angle. You should reverse the value if the car steers in the wrong direction, as it is dependent on the location of the steering rack, in front or behind the wheel center. The definition is meters of rack travel per degree of steering wheel steering * STEER_RATIO.
+“LINEAR_STEER_ROD_RATIO” must be input manually and is used in solving the roadwheel’s steering angle. You should reverse the value if the car steers in the wrong direction, as it is dependent on the location of the steering rack, in front or behind the wheel center.<br>
+The definition is meters of rack travel per degree of steering wheel steering * STEER_RATIO.
 
 [FUEL]<br>
 “CONSUMPTION” controls engine fuel consumption. The hint inside of Kunos car.ini reads “fuel consumption. In one second the consumption is (rpm\*gas\*CONSUMPTION)/1000 litres”.
@@ -129,7 +130,7 @@ Example: BMW E30 1.450,1.260,4.200 total, 1.179,1.339,4.149 sprung.
 “PICKUP_FRONT_HEIGHT” controls the display ride-height inside of setup and is used by ride height rules. It is referenced from CG and the unit is meters. It does NOT control anything related to the physics. “PICKUP_REAR_HEIGHT” is the above, for the rear height.
 
 [RULES]<br>
-“MIN_HEIGHT” controls the minimum allowable setup ride height as determined by the above. Input is in meters.
+“MIN_HEIGHT” controls the minimum allowable setup ride height as determined by the above. Input is in meters. Including the MIN_HEIGHT line is not recommended due to some issues with the ground plane calculation.
 
 [PIT_STOP]<br>
 “TYRE_CHANGE_TIME_SEC”, the hint inside of KS car inis reads “time spent to change each tyre”. I will repeat the hints for each line in this section.<br>
@@ -149,11 +150,15 @@ suspensions.ini is the file which determines most parameters for the sprung and 
 “VERSION” controls the version of the suspensions that the engine will load. It does NOT represent the development version of the car. Acceptable inputs are 1 through 4, with 4 being preferred as it includes latest features. Recommended input is 4.
 
 [_EXTENSION]
-“TORQUE_MODE_EX” controls the version of internal force calculation used by Cphys. Acceptable inputs are 0 through 2. 0 produces vanilla behavior, while 2 is corrected behavior for DWB, ML and STRUT suspensions. 1 should not be used as it is a faulty implementation. Input 2 is recommended when using accurate suspension geometry. Note that AXLE suspension does not require internal force correction. Note also that only drive internal forces are affected; axles not driven will not suffer from issues.
+“TORQUE_MODE_EX” controls the version of internal force calculation used by Cphys. Acceptable inputs are 0 through 2.
+
+0 produces vanilla behavior, while 2 is corrected behavior for DWB, ML and STRUT suspensions. 1 should not be used as it is a faulty implementation. Input 2 is recommended when using accurate suspension geometry. Note that AXLE suspension does not require internal force correction. Note also that only drive internal forces are affected; axles not driven will not suffer from issues.
 
 “FIX_PROGRESSIVE_RATE” is a fix for progressive spring rates via Cphys.
 
 “USE_DWB2” toggles various more comprehensive Cphys DWB suspension features on or off. Inputs are 0 for off, 1 for on.
+
+“DAMPER_LUTS” toggles look-up table functionality for dampers with DWB2. Inputs are 0 for off, 1 for on.
 
 [BASIC]<br>
 “WHEELBASE” controls the longitudinal dimension between the front and rear axle. Input is in meters.
@@ -346,7 +351,7 @@ Add ” _X” for every further compound. Example: FRONT_1 for the 2nd tire set 
 
 “RIM_RADIUS” controls the collision radius for the simulated wheel for use with ground collision. It does not control any physical characteristics such as stiffness or flex. KS suggestion is to add one inch to the wheel radius spec, as the wheel diameter is measured from barrel to barrel, but there is some additional lip distance. Input is in meters.
 
-“ANGULAR_INERTIA” controls the rotational inertia for the tire + wheel + brake disc assembly, and any other rotating unsprung mass. Input is in kg-m^2.
+“ANGULAR_INERTIA” controls the rotational inertia for the tire + wheel + brake disc assembly, and any other rotating unsprung mass. Input is in kg*m^2.
 
 “DAMP” controls the damping rate of the tire at nominal load and inflation. Input is in N/m/s. 
 
@@ -383,11 +388,13 @@ CAMBER_GAIN * sin(camber)
 
 “DCAMBER_1” is the second parameter used by formula based camber sensitivity.
 
-The formula for formula based camber sensitivity is :
+The formula for formula based camber sensitivity is:
 
-1\*(1.0 - (camberRAD\*DCAMBER_0 + camberRAD^2 \* DCAMBER_1))
+1 / (1 + camberRAD*DCAMBER_0 - camberRAD^2 * DCAMBER_1)
 
-“DCAMBER_LUT” specifies the LUT used for LUT based camber sensitivity. Example : tire_example_camber.lut. Lut input is angle in degrees and output is grip in percent. Example LUT format : 
+Where camberRAD refers to the absolute value of the camber angle in radians.
+
+“DCAMBER_LUT” specifies the LUT used for LUT based camber sensitivity. Example : tire_example_camber.lut. Lut input is angle in degrees and output is grip in percent. Example LUT format: 
 
 -1|1.04<br>
 0|1<br>
@@ -424,7 +431,7 @@ The formula for formula based camber sensitivity is :
 Formula based load sensitivity should be avoided as it is incapable of producing acceptable grip characteristics.
 
 “DY_CURVE” specifies the LUT used by LUT based lateral load sensitivity. Load values should be spaced evenly to avoid dangerous smoothing conditions. The LUT input is load in N and the output is mu.<br>
-Example: example_tire_lateral_195_55_15.lut<br>
+Example: example_tire_195_55_15_lateral.lut<br>
 Example LUT format:
 
 0|1.275<br>
@@ -435,13 +442,12 @@ Example LUT format:
 
 “FLEX_GAIN” is a parameter in the contact patch flex equations. It cannot be compared to real-world values as the interactivity is high within the tire model. It is additive to the slip angle. The author is unaware of the specific formula(s) used by the engine. An approximation would be that FLEX_GAIN gets added to FRICTION_LIMIT_ANGLE when load is 2*FZ0, however this is not completely truthful. The log outputs relevant information for determining the practical effects. The effect appears to be somewhat linear. Typical values for radial tires appear to be around 0.0500 to 0.1200. Most radial tires perhaps end up around 0.0700 to 0.1000. KS values are somewhat non-compliant compared to current understanding.
 
-“FALLOFF_LEVEL” controls the minimum level of grip the tire will produce when slipping at infinite SR. In vanilla, the value is shared between lateral and longitudinal, while in real tires lateral dropoff is much lower than longitudinal. It is input in percent, such as 0.80 = 80%.
+“FALLOFF_LEVEL” controls the grip the tire will produce when slipping at infinite SR. In vanilla, the falloff curve is shared between lateral and longitudinal. It is input in percent, such as 0.80 = 80%.
 
 “FALLOFF_SPEED” controls the speed of grip dropoff after peak slip angle.
 
 “CX_MULT” controls the optimal slipratio longitudinally. 1.0 = same as lateral. Above 1.0 = lower than lateral. Values below 1.0 are not typically recommended because tires are typically stiffer longitudinally than laterally.<br>
-Vanilla: tan(slip_angle_opt) / CX_MULT.<br>
-Cphys: sin(slip_angle_opt) / CX_MULT.
+Formula: tan(slip_angle_opt) / CX_MULT.
 
 “RADIUS_ANGULAR_K” is an input in the formula for tire radius growth in millimeters from angular speed. Formula: RADIUS_ANGULAR_K * angularVelocity in rad/s.
 
@@ -490,7 +496,7 @@ Drivetrain.ini is the file which controls parameters for the transmission and di
 
 “COAST” controls the maximum lock % for the limited-slip differential in the deceleration direction. Inputs are in %, so that 50% = 0.50.
 
-Note: 1.0 in both POWER and COAST is an exception situation for a welded or spool-type differential where the wheels are coupled directly together with no differential action. Use an input such as 0.999 for a “100%” clutchplate differential. Bear in mind also that real-world open differentials typically have some effective lock %, perhaps from 3 to 10% depending on friction ie: more when turning.
+Note: 1.0 in both POWER and COAST is an exception for a welded or spool-type differential where the wheels are coupled directly together with no differential action. Use an input such as 0.999 for a “100%” clutchplate differential. Bear in mind also that real-world open differentials typically have some effective lock %, perhaps from 3 to 10% depending on friction ie: more when turning.
 
 “PRELOAD” controls the amount of differential preload. Input is in Nm
 
@@ -514,15 +520,14 @@ Note: 1.0 in both POWER and COAST is an exception situation for a welded or spoo
 “FRONT_DIFF_COAST” same as “COAST” but for AWD2 type.<br>
 “FRONT_DIFF_PRELOAD” same as “PRELOAD” but for AWD2 type.
 
-“CENTRE_RAMP_TORQUE” controls ramp-up torque for Viscous center differential. Input is in Nm, at the wheels after gearing.<br>
+“CENTRE_RAMP_TORQUE” controls ramp-up torque for Viscous center differential. Unit is Nm per rad/s of differential speed between front and rear axle.
+
 “CENTRE_MAX_TORQUE” controls maximum torque for Viscous center differential. Input is in Nm, at the wheels after gearing.
 
 “REAR_DIFF_POWER” same as “POWER” but for AWD2 type.<br>
 “REAR_DIFF_COAST” same as “COAST” but for AWD2 type.<br>
 “REAR_DIFF_PRELOAD” same as “PRELOAD” but for AWD2 type.
 
-Note: One may set “CENTRE_RAMP_TORQUE” and “CENTRE_MAX_TORQUE” to the same value when using ctrl_awd2.ini AWD2 center diff controller to control the “maximum lock” of the center differential. Bear in mind that lower gears will offer a lower effective maximum lock % than higher gears due to greater amount of torque available, which will result in center differential slip. Typical values are approximated to be 500 - 1500Nm~.
- 
 Bear in mind that AWD2 is only capable of 0/100 to 50/50 split, but not FWD biased.
 
 #### CPHYS FEATURES
@@ -599,7 +604,7 @@ Example: 100\*(1.0 + 1.0) = 200.
 
 “REFERENCE_RPM” controls the theoretical earliest RPM where MAX_BOOST can be attained, at full throttle with no lag.
 
-“GAMMA” controls the gamma function used for the turbo pressure buildup when applying throttle. Exact formula is unknown to the author. Lower gamma = more boost buildup at lower throttle amounts. Typical values are 1.5 - 5.0.
+“GAMMA” controls the gamma function used for the turbo pressure buildup under REFERENCE_RPM.
 
 “COCKPIT_ADJUSTABLE” toggles in-cockpit pressure adjustability, with 0 for off and 1 for on.
 
@@ -774,7 +779,7 @@ A reasonable first step would be to establish some hardpoints to compare to, suc
 
 In a case where everything must be made from scratch, I recommend setting FRICTION_LIMIT_ANGLE to something reasonable like 8 - 10deg, CAMBER_GAIN to an acceptable generic value of 0.100, ROLLING_RESISTANCE_SLIP to 0 and using standard KS values or commonly accepted values when unsure. Check that the RATE when the tire is at PRESSURE_IDEAL is not far out of bounds of expectations.
 
-A reasonable starting value would be 250,000 - 300,000 N/m until data is found or better estimations can be made. A DAMP value of 500 N/m/s is acceptable. ANGULAR_INERTIA of 1.0 kg-m^2 may be used for now. It is perhaps also reasonable to set CX_MULT to 1.0, BRAKE_DX_MOD to 0.0 and I suggest adopting a generic heating model to start off with. It would also be helpful to input a relatively accurate RADIUS value to your tire, for the purposes of having a reasonable effective gearing ratio and car height.
+A reasonable starting value would be 250,000 - 300,000 N/m until data is found or better estimations can be made. A DAMP value of 500 N/m/s is acceptable. ANGULAR_INERTIA of 1.0 kg*m^2 may be used for now. It is perhaps also reasonable to set CX_MULT to 1.0, BRAKE_DX_MOD to 0.0 and I suggest adopting a generic heating model to start off with. It would also be helpful to input a relatively accurate RADIUS value to your tire, for the purposes of having a reasonable effective gearing ratio and car height.
 
 Once the parameters are in somewhat reasonable bounds, begin by changing the DX and DY values until cornering G when at hot temperature and pressure is +- 5% from the measured value. The purpose of this is to ensure the tire is close to the intended performance and driving impressions are not very skewed by over or under-performance. I suggest matching your load curve to one from a tire with similar dimensions and changing the global grip amount 1% at a time. Note that modern radial tires likely have quite significantly less slope on the longitudinal load curve than the lateral one.* Refer to the included tire load curve tool for more advice.
 
@@ -785,8 +790,10 @@ Once tire performance is reasonable, if the suspension can be thought of to be r
 Approximate values for FRICTION_LIMIT_ANGLE can be obtained via comparing the steering angle trace of the real car to the sim car, assuming linear steering racks and correct implementation of the rest of the physics. Due to the relatively low lateral grip loss of real tires, this may not be very accurate, so I personally suggest to stay above 0.25deg increments for changes if precise data is not present. If more compliance is needed in the tire behavior, I would suggest raising FLEX_GAIN first before raising FRICTION_LIMIT_ANGLE very much. Pay attention to CX_MULT as well; some tires might require noticeable deviations from 1.0. Perhaps as a guideline, tighter performance tire types might need >1.0, while older more compliant types might need <1.0. 
 
 COMBINED_FACTOR of even 2.20 might be reasonable for modern tires, but it will depend on what DY and DX curve you are using. Possibly, older tire types such as road bias tires might not have very much COMBINED_FACTOR, but it is an apparent commonality for modern radial tires. Beware of setting COMBINED_FACTOR too high to account for insufficient DX.<br>
-At the risk of being misquoted, tires in real life have relatively low lateral slip loss and relatively high longitudinal slip loss. In vanilla AC, the FALLOFF_LEVEL and FALLOFF_SPEED are shared between both directions. For a generic road tire, perhaps a LEVEL of 0.80 and SPEED of 3.0 is a suitable compromise. Documentation for cphys features may come later.
+For a generic road tire, perhaps a LEVEL of 0.75 and SPEED of 3.0 is a suitable starting point.
 
 Do not ignore the effects of heat when comparing behavior to real life. Surface temperature changes rapidly mid-corner, and while some car layouts might not see very much dynamic balance change from braking to apex and apex to exit, it is significant for layouts with very biased load or tire-use bias, particularly front-drive, front engine and rear drive, rear-engine vehicles.
 
-Unfortunately heating behavior in vanilla is unsuitable, so compromises might need to be made for vanilla heating models. Due to relative complexity and nothing being set in stone for cphys heat, documentation is not currently included. Please refer to cars that the author has created, particularly the latest “Data Replacements” updated during 2021 and later on the RaceDepartment website in the “Cars” section. For most use cases for roadcar type vehicles, vanilla style heat may be used without dramatically influencing the subjective experience of using the car, but it is worth studying cphys heat once basic tire parameters are well understood by the reader.
+Unfortunately heating behavior in vanilla is unsuitable, so compromises might need to be made for vanilla heating models. Due to relative complexity and nothing being set in stone for Cphys heat, documentation is not currently included. Please refer to cars that the author has created, particularly the resources uploaded to the [Girellu GitHub](https://github.com/archibaldmilton/Girellu/tree/master/Releases/Mods/Arch%20Cars%20Public).
+
+For most use cases for roadcar type vehicles, vanilla style heat may be used without dramatically influencing the subjective experience of using the car, but it is worth studying Cphys heat once basic tire parameters are well understood by the reader.
