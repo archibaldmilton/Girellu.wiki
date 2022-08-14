@@ -1,6 +1,6 @@
 #### Prerequisite information:
 * Read [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Setup-Guide)
-* Avoid [Bad  Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
+* Avoid [Bad Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
 
 ## General Tips
 ### Put the foreground to one side or corner of the frame
