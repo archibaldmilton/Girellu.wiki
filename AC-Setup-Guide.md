@@ -68,20 +68,26 @@ Video presets change Assetto Corsa video settings and CSP presets change Custom 
 
 ### Force Feedback (FFB)
 #### Tips
-* Avoid clipping
-	- Check clipping with an app that displays FFB clipping like the KS pedals app or Sidekick.
-* Do not use FFBClip app, it's an app made with flawed intent.
+* Avoid FFB clipping
+	* Check clipping with an app that displays FFB forces, usually it is the 4th grey bar in a pedals display. The grey bar will turn red once it is filled up, indicating clipping.
+	* Ephemeral clipping is OK; i.e. driving through a big dip in a track.
+* Do not use FFBClip app, it is an app made with flawed intent.
 
-#### General Settings
-* Turn off all of "Effects" and "Miscellaneous" in AC FFB settings
-* Tick "More physically accurate gyro implementation" in CSP FFB Tweaks
-* Do not adjust "Range compression" (default value is 100%) in CSP FFB Tweaks
-* Tick "Range compression assist" in CSP FFB Tweaks
+#### Prerequisite Settings
+* Turn off all of "Effects" and "Miscellaneous" in AC FFB settings.
+* CSP FFB Tweaks:
+	* Turn on "More physically accurate gyro implementation."
+	* Turn on "Range compression assist" in CSP FFB Tweaks.
+		* It is recommended to not adjust "Range compression" (default value is 100%).
 
-#### Logitech
-* Use 50-70% gain to avoid clipping.
+#### Logitech Settings
+* Use 50-70% gain to avoid clipping
+	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per car basis.
+
+#### Direct Drive Settings
+* Refer to [CSP][2] #mod-talk channel
 
 [1]: https://github.com/gro-ove/actools "GitHub Repository"
-[2]: https://discord.gg/SWryb5V "Discord Invite"
+[2]: https://discord.gg/SWryb5V "CSP Discord Invite"
 [3]: https://www.racedepartment.com/downloads/sol.24914/ "RaceDepartment"
-[4]: https://discord.gg/7YVrS4ydaA "Discord Invite"
+[4]: https://discord.gg/7YVrS4ydaA "Sol Discord Invite"
