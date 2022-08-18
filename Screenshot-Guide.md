@@ -1,5 +1,5 @@
 #### Prerequisite information:
-* Read [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Setup-Guide)
+* Read [AC Setup Guide](https://github.com/archibaldmilton/Girellu/wiki/AC-Startup-Guide)
 * Avoid [Bad Mods](https://github.com/archibaldmilton/Girellu/wiki/Bad-Mods)
 
 ## General Tips
