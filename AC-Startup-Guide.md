@@ -72,8 +72,8 @@ ___
 #### Tips
 
 * Avoid FFB clipping
-	- Check clipping with an app that displays FFB forces, usually it is the 4th grey bar in a pedals display. The grey bar will turn red once it is filled up, indicating clipping.
-	- Ephemeral clipping is OK; i.e. driving through a big dip in a large  track.
+	- Check clipping with an app that displays FFB forces, usually it is the 4th gray bar in a pedals display. The gray bar will turn red once it is filled up, indicating clipping.
+	- Ephemeral clipping is OK; i.e., driving through a big dip in a large track.
 * Do not use FFBClip app, it is an app made with flawed intent.
 
 #### Prerequisite Settings
@@ -91,21 +91,21 @@ ___
 #### Logitech/Geared Settings
 
 * Use 50-70% gain to avoid clipping
-	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per car basis.
-* FFB post processing is optional
+	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
+* FFB post-processing is optional
 	- If you do use this option, make your own LUT with [WheelCheck](https://github.com/archibaldmilton/Girellu/files/9386275/WheelCheck_1_72.zip "WheelCheck_1_72.zip"). Then convert the output CSV file with [Steering Wheel Master](https://github.com/Luke460/steering-wheel-master), a CSV to LUT processor.
 	
 #### Thrustmaster/Belt Settings
 
 * Use 60-80% gain to avoid clipping
-	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per car basis.
+	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
 * Belt wheels are near linear in forces, so they have little improvement using FFB post-processing.
 
 #### Direct Drive Settings
 
 * AC FFB settings:
 	* FFB gain: ```(Target sustained steering force / Peak torque = FFB gain)```
-		* Road cars on average output 6-7nm during cornering. For example, the formula would follow as so for a 50nm wheel: ```6.5 / 50 = 13```.
+		* Road cars on average output 6-7 nm during cornering. For example, the formula would follow as so for a 50 nm wheel: ```6.5 / 50 = 13```.
 		* These calculations are not absolute and should be used a reference point if there was a need for adjustment.
 
 * CSP FFB Tweaks:
