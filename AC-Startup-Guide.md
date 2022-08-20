@@ -66,26 +66,55 @@ ___
 
 Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, ask the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
 
-### Force Feedback (FFB)
+___
+# Force Feedback (FFB)
+
 #### Tips
+
 * Avoid FFB clipping
-	* Check clipping with an app that displays FFB forces, usually it is the 4th grey bar in a pedals display. The grey bar will turn red once it is filled up, indicating clipping.
-	* Ephemeral clipping is OK; i.e. driving through a big dip in a track.
+	- Check clipping with an app that displays FFB forces, usually it is the 4th grey bar in a pedals display. The grey bar will turn red once it is filled up, indicating clipping.
+	- Ephemeral clipping is OK; i.e. driving through a big dip in a large  track.
 * Do not use FFBClip app, it is an app made with flawed intent.
 
 #### Prerequisite Settings
-* Turn off all of "Effects" and "Miscellaneous" in AC FFB settings.
+
+* AC FFB settings
+	* Turn off all of "Effects" and "Miscellaneous" settings
+		* Effects sliders start from a baseline of 100%, which is 0% in the slider. For example, having a slider at 23% would amplify the effect into 123% in total.
 * CSP FFB Tweaks:
 	* Turn on "More physically accurate gyro implementation."
 	* Turn on "Range compression assist" in CSP FFB Tweaks.
 		* It is recommended to not adjust "Range compression" (default value is 100%).
 
-#### Logitech Settings
+## Brand or Type Specific Settings
+
+#### Logitech/Geared Settings
+
 * Use 50-70% gain to avoid clipping
 	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per car basis.
+* FFB post processing is optional
+	- If you do use this option, make your own LUT with [WheelCheck](https://github.com/archibaldmilton/Girellu/files/9386275/WheelCheck_1_72.zip "WheelCheck_1_72.zip"). Then convert the output CSV file with [Steering Wheel Master](https://github.com/Luke460/steering-wheel-master), a CSV to LUT processor.
+	
+#### Thrustmaster/Belt Settings
+
+* Use 60-80% gain to avoid clipping
+	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per car basis.
+* Belt wheels are near linear in forces, so they have little improvement using FFB post-processing.
 
 #### Direct Drive Settings
-* Refer to [CSP][2] #mod-talk channel
+
+* AC FFB settings:
+	* FFB gain: ```(Target sustained steering force / Peak torque = FFB gain)```
+		* Road cars on average output 6-7nm during cornering. For example, the formula would follow as so for a 50nm wheel: ```6.5 / 50 = 13```.
+		* These calculations are not absolute and should be used a reference point if there was a need for adjustment.
+
+* CSP FFB Tweaks:
+	- Turn on output real steering forces to wheel and set the peak torque according to wheel base specification. Do not turn on "Override car setting."
+* Wheel Base Software (road car style):
+	- 100% Strength/Torque
+	- 60-30% Friction (requires adjustment)
+	- ~20% Damping
+	- 0% inertia
 
 [1]: https://github.com/gro-ove/actools "GitHub Repository"
 [2]: https://discord.gg/SWryb5V "CSP Discord Invite"
