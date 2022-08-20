@@ -106,7 +106,7 @@ ___
 * AC FFB settings:
 	* FFB gain: ```(Target sustained steering force / Peak torque = FFB gain)```
 		* Road cars on average output 6-7 nm during cornering. For example, the formula would follow as so for a 50 nm wheel: ```6.5 / 50 = 13```.
-		* These calculations are not absolute and should be used a reference point if there was a need for adjustment.
+		* These calculations are not absolute and should be used as a reference point if there was a need for adjustment.
 
 * CSP FFB Tweaks:
 	- Turn on output real steering forces to wheel and set the peak torque according to wheel base specification. Do not turn on "Override car setting."
