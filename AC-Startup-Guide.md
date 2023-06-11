@@ -12,7 +12,7 @@
 
 <table align="center"><tbody><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022444-a0af16be-f587-4f74-ac6d-ed82681aa44c.png"></td></tr><tr><td align="center">1. Download Custom Shaders Patch through Content Manager.</td></tr><tr><td align="center"><img src="https://user-images.githubusercontent.com/90503800/138022445-149426c8-daa8-4b6d-a30d-889931d2b36c.png"></td></tr><tr><td align="center">2. Click the most recent version to update CSP.</td></tr></tbody></table>
 
-> CM initially downloads the *recommended*  CSP version, which is typically outdated. Ignore the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord][2] server whether a CSP version is suitable for making screenshots.
+CM initially downloads the *recommended*  CSP version, which is typically outdated. Ignore the flags next to the version numbers, as they are inaccurate for describing CSP version stability. Ask in the [CSP Discord][2] server whether a CSP version is suitable for making screenshots.
 
 ### Install Sol WeatherFX
 
@@ -71,10 +71,10 @@ ___
 
 #### Tips
 
-* Avoid FFB clipping
+* Avoid FFB excessive clipping
 	- Check clipping with an app that displays FFB forces, usually it is the 4th gray bar in a pedals display. The gray bar will turn red once it is filled up, indicating clipping.
-	- Ephemeral clipping is OK; i.e., driving through a big dip in a large track.
-* Do not use FFBClip app, it is an app made with flawed intent.
+	- Ephemeral clipping is OK; i.e., driving over a big dip in a large track.
+* Do not use FFBClip app, it is an app made with flawed logic.
 
 #### Prerequisite Settings
 
@@ -90,14 +90,14 @@ ___
 
 #### Logitech/Geared Settings
 
-* Use 50-70% gain to avoid clipping
+* Use 50-70% gain to avoid excessive clipping
 	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
 * FFB post-processing is optional
 	- If you do use this option, make your own LUT with [WheelCheck](https://github.com/archibaldmilton/Girellu/files/9386275/WheelCheck_1_72.zip "WheelCheck_1_72.zip"). Then convert the output CSV file with [Steering Wheel Master](https://github.com/Luke460/steering-wheel-master), a CSV to LUT processor.
 	
 #### Thrustmaster/Belt Settings
 
-* Use 60-80% gain to avoid clipping
+* Use 60-80% gain to avoid excessive clipping
 	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
 * Belt wheels are near linear in forces, so they have little improvement using FFB post-processing.
 
