@@ -83,7 +83,7 @@ ___
 		* Effects sliders start from a baseline of 100%, which is 0% in the slider. For example, having a slider at 23% would amplify the effect into 123% in total.
 * CSP FFB Tweaks:
 	* Turn on "More physically accurate gyro implementation."
-	* Turn on "Range compression assist" in CSP FFB Tweaks.
+	* For non-direct-drive wheels, and especially geared wheels, turn on "Range compression assist" in CSP FFB Tweaks.
 		* It is recommended to not adjust "Range compression" (default value is 100%).
 
 ## Brand or Type Specific Settings
