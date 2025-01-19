@@ -9,3 +9,4 @@ The content within the links will remain latest version as they are actively mai
 |[Wheel Rate Helper](https://docs.google.com/spreadsheets/d/140KpvkvymlRBX8O8B0Ty_7kkoi0rXenCYcZ_smOluN8/ "Google Sheets")|
 |[Torsion Bar Calculator](https://docs.google.com/spreadsheets/d/13YcwYkBE6sTngsYAm5uoTv_16yiB6AUi4HJ-Pqm3pXc/ "Google Sheets")|
 |[Damper Sheet](https://docs.google.com/spreadsheets/d/1FM1i46TGJaxSmsc0xVwg9Db49202tvmuBKlO1DeiDLk/ "Google Sheets")|
+|[Brakes Estimator](https://docs.google.com/spreadsheets/d/1joZkM4i1rZ1VEC30MSHhCrpDCptgPkJjVthgZxJbjuo/ "Google Sheets")|
