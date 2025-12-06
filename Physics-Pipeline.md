@@ -10,3 +10,5 @@ The content within the links will remain latest version as they are actively mai
 |[Torsion Bar Calculator](https://docs.google.com/spreadsheets/d/1-JCS-0oT2OtaYSdkmMNc-lI5NqcUUq64OvniIpW-JYw/ "Google Sheets")|
 |[Damper Sheet](https://docs.google.com/spreadsheets/d/1FM1i46TGJaxSmsc0xVwg9Db49202tvmuBKlO1DeiDLk/ "Google Sheets")|
 |[Brakes Estimator](https://docs.google.com/spreadsheets/d/1xHgGx0rhPm3LZeSt7VFvlpMO3CJwkzBScV_Sj3j49wg/ "Google Sheets")|
+|[Tire Temp Helper](https://docs.google.com/spreadsheets/d/1wnBp4aCp9Myh5OmgqLOoHceKa094-wuaEMYBnVV9vgI/ "Google Sheets")|
+|[Brake Temp Helper](https://docs.google.com/spreadsheets/d/1fSpF64dyvF8Ow9Mw7BwoF7U_1AbexynhKMOL0wx4fBg/ "Google Sheets")|
