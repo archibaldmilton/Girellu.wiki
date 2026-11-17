@@ -67,13 +67,13 @@ ___
 Video presets change Assetto Corsa video settings and CSP presets change Custom Shaders Patch settings. It is recommended to have separate CSP and Video presets for high FPS and high graphics. For optimal filter performance, ask the filter's author for video and CSP presets. Refer to [Install Filters and Files](#install-filters-and-files) for preset installation.
 
 ___
-# Force Feedback (FFB)
+# Force Feedback (FFB) and Pedal Settings
 
-#### Tips
+#### Notes
 
 * Avoid FFB excessive clipping
 	- Check clipping with an app that displays FFB forces, usually it is the 4th gray bar in a pedals display. The gray bar will turn red once it is filled up, indicating clipping.
-	- Ephemeral clipping is OK; i.e., driving over a big dip in a large track.
+	- Ephemeral clipping is OK; e.g., driving over an unusually large dip or crest.
 * Do not use FFBClip app, it is an app made with flawed logic.
 
 #### Prerequisite Settings
@@ -86,7 +86,7 @@ ___
 	* For non-direct-drive wheels, and especially geared wheels, turn on "Range compression assist" in CSP FFB Tweaks.
 		* It is recommended to not adjust "Range compression" (default value is 100%).
 
-## Brand or Type Specific Settings
+## FFB Settings for Wheel Types
 
 #### Logitech/Geared Settings
 
@@ -98,14 +98,17 @@ ___
 #### Thrustmaster/Belt Settings
 
 * Use 60-80% gain to avoid excessive clipping
-	* You can set a static baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
-* Belt wheels are near linear in forces, so they have little improvement using FFB post-processing.
+	* You can set a global baseline of 100% gain instead and then tweak the gain via numpad +/- on a per-car basis.
+* Belt wheels are nearly linear in forces, so they have little improvement from FFB post-processing.
 
 #### Direct Drive Settings
 
 * AC FFB settings:
-	* FFB gain: ```(Target sustained steering force / Peak torque = FFB gain)```
-		* Road cars on average output 6-7 nm during cornering. For example, the formula would follow as so for a 50 nm wheel: ```6.5 / 50 = 13```.
+	* FFB gain: \
+	 \
+	```Target sustained steering force (nm) / Peak torque (nm) = FFB gain (%)```
+	
+		* Road cars on average output 6-7 nm during cornering. For example, the formula would follow as so for a 50 nm wheel: ```6.5 nm / 50 nm = 13%```.
 		* These calculations are not absolute and should be used as a reference point if there was a need for adjustment.
 
 * CSP FFB Tweaks:
@@ -115,6 +118,35 @@ ___
 	- 60-30% Friction (requires adjustment)
 	- ~20% Damping
 	- 0% inertia
+
+## Pedal Settings
+
+Pedals for the most part do not require much adjustment in general. However, additional setup is needed for load cell pedal sets as more car mods have configured CSP FFB Tweaks for their brakes.
+
+#### Potentiometer sensor pedals:
+
+* AC FFB settings:
+  - Brake gamma: 2.4 (default)
+    * If the brake pedal stack is changed from stock configuration, adjustment may be necessary to ensure linearity, e.g., a stiffer brake pedal that travels less may want lower gamma according to your preference and vice versa
+  - Throttle and clutch gamma: 1.0
+  - Do not add deadzones unless potentiometer sensors show erroneously high sensitivity with minimum input
+* CSP Real Feel is not needed since they are not designed to work with potentiometer brake pedals
+
+#### Load cell sensor pedals:
+> Assuming the pedal set use hall effect sensors for throttle and clutch
+
+Note: All forces are *measured at the brake pedal face* (in kgf), which is **not the same** as what the load cell sensor indicates. Load cell pedal sets will more than likely need to have its motion ratio measured to ensure correct FFB Tweaks values. An exception may be the Thrustmaster T-LCM pedal set, where its brake pedal has a 1:1 ratio between the pedal face and the load cell sensor.
+
+```(Distance between brake pedal face and brake pedal pivot) / (Distance between load cell sensor and brake pedal pivot) = Motion Ratio```
+
+* AC FFB settings:
+  * Ensure all pedal gamma including the brake pedal are set to 1.0, do not use 2.4 brake gamma
+  * Do not use any deadzone
+* CSP FFB Tweaks:
+	- Max percentage without data is set to user preference, setting a general value such as at n% is 70 or less kgf at pedal face will provide lee-way for per-car adjustment in-game
+	- Max pedal force:\
+	\
+	```Max load cell sensor force (kgf) / Motion Ratio = Max pedal force (kgf)```
 
 [1]: https://github.com/gro-ove/actools "GitHub Repository"
 [2]: https://discord.gg/SWryb5V "CSP Discord Invite"
